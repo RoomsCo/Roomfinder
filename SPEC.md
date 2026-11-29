@@ -2,72 +2,133 @@
 
 Sitio web responsivo donde estudiantes universitarios encuentran habitaciones cerca de su campus y anfitriones las publican. Startup RoomCo.
 
-> Solo **Datos** y **Estructura** son de este proyecto. El resto sirve de punto de partida para cualquier proyecto HTML y CSS con Figma.
+> Sprint 2 (TB4): las 18 pantallas del Sprint 1 ganan comportamiento con JavaScript, consumen una API REST
+> y usan un modelo de IA generativa (Claude) en el asistente. El reparto por integrante está en
+> [docs/sprint2/](docs/sprint2/README.md).
 
 ## Datos
 - Figma: https://www.figma.com/design/xjYFuz0dnfAjgzTHst7P5y/RoomFinder_PRINCIPAL
 - Página del Figma con las pantallas: «3.4 · Mock-ups» (tableros «04 · Mockups · Desktop» y «04 · Mockups · Mobile»)
 - Sistema de diseño: página «3.3 · Sistema de diseño» y variables de las colecciones «RoomFinder · Primitivos» y «RoomFinder · Sistema»
 - Fuente: Inter
-- UI: HTML y CSS puros
-
-## Cómo trabajar
-Haz solo la pantalla que te pida. Léela en el Figma, impleméntala y verifica que se vea bien al abrirla en el navegador.
-Al terminar, lista los archivos creados y qué quedó pendiente.
-No cambies las variables ni los estilos de otras pantallas.
+- Tecnologías: HTML5, CSS3 y JavaScript puro. Despliegue en Netlify, con una función serverless para la IA.
 
 ## Estructura
-Sigue la siguiente estructura:
 
 ```
-├── index.html                          # 01 Landing page, con su propia cabecera y pie
+├── index.html                  # 01 Landing page
+├── terminos.html               # Términos de Servicio (enlazados en el footer de la landing y de la app)
+├── netlify.toml                # Qué publica Netlify y dónde están las funciones
+├── .env.example                # ANTHROPIC_API_KEY=… · el .env real nunca se sube
+├── netlify/functions/chat.js   # Proxy a la API de Claude: agrega la clave en el servidor
 ├── css/
-│   └── styles.css                      # Único CSS: variables, reset y estilos de todas las pantallas
-├── js/                                 # Vacía por ahora, sin archivos
-├── img/                                # Imágenes del sitio
+│   ├── styles.css              # El único CSS que enlaza cada página: reúne los demás con @import
+│   ├── base.css                # Tokens del Figma, reset y base
+│   ├── app.css                 # Componentes de la app: cabecera, botones, chips, campos, tarjetas
+│   ├── landing.css             # 01
+│   ├── acceso.css              # 02 a 06
+│   ├── estudiante.css          # 07 a 13
+│   ├── perfil.css              # 14
+│   ├── anfitrion.css           # 15 a 19
+│   └── asistente.css           # Chat del asistente y voz
+├── js/
+│   ├── localstorage.js         # guardarDatos y leerDatos (plantilla del curso)
+│   ├── datos.js                # Datos iniciales: el contrato de datos
+│   ├── i18n.js                 # agregarTextos, t, aplicarIdioma
+│   ├── validacion.js           # Validación de formularios con la Constraint Validation API
+│   ├── auth.js                 # Crear cuenta, login, rol, sesión, cerrar sesión, guardas por rol
+│   ├── landing.js              # 01
+│   ├── habitaciones.js         # 07 a 10: explorar, filtros, detalle, favoritos, comparar
+│   ├── visitas.js              # 11 a 13: solicitar, confirmar, mis solicitudes
+│   ├── perfil.js               # 14
+│   ├── anfitrion.js            # 15 a 19: panel, publicación, solicitudes, interesados, reportes
+│   └── agent.js                # Asistente: herramientas, bucle con Claude, micrófono y voz
+├── img/
 └── pages/
-    ├── auth/                           # Grupo de acceso (se nombra por su función)
-    │   ├── login.html                  # 02 Iniciar sesión
-    │   ├── recuperar-contrasena.html   # 03 Recuperar contraseña
-    │   ├── crear-cuenta.html           # 04 Crear cuenta
-    │   ├── seleccion-rol.html          # 05 Selección de rol
-    │   └── verificar-correo.html       # 06 Verificar correo universitario
-    ├── estudiante/                     # Grupo por tipo de usuario
-    │   ├── explorar.html               # 07 Explorar habitaciones
-    │   ├── detalle-habitacion.html     # 08 Detalle de habitación
-    │   ├── favoritos.html              # 09 Favoritos
-    │   ├── comparar.html               # 10 Comparar habitaciones
-    │   ├── solicitar-visita.html       # 11 Solicitar visita
-    │   ├── confirmacion-solicitud.html # 12 Confirmación de solicitud
-    │   ├── mis-solicitudes.html        # 13 Mis solicitudes de visita
-    │   └── perfil.html                 # 14 Perfil y preferencias
-    └── anfitrion/
-        ├── panel.html                  # 15 Panel del anfitrión
-        ├── publicacion.html            # 16 Crear o editar publicación
-        ├── interesados.html            # 17 Interesados y comparación
-        ├── solicitudes.html            # 18 Solicitudes de visita · Anfitrión
-        └── reportes.html               # 19 Reportes de demanda
+    ├── auth/                   # 02 login · 03 recuperar-contrasena · 04 crear-cuenta · 05 seleccion-rol · 06 verificar-correo
+    ├── estudiante/             # 07 explorar · 08 detalle-habitacion · 09 favoritos · 10 comparar
+    │                           # 11 solicitar-visita · 12 confirmacion-solicitud · 13 mis-solicitudes · 14 perfil
+    └── anfitrion/              # 15 panel · 16 publicacion · 17 interesados · 18 solicitudes · 19 reportes
 ```
-Un grupo es un conjunto de pantallas que comparten el mismo aspecto (cabecera y pie).
 
-## Alcance
-Solo dibuja cada pantalla y conéctala: formularios con sus campos, listas con datos de ejemplo
-y enlaces entre pantallas. La lógica no existe en este proyecto.
+## Responsables por archivo
 
-- **Sí:** HTML semántico, CSS, `<form>` con atributos de validación (`required`, `type="email"`, `minlength`), listas con datos de ejemplo fijos, navegación con `<a href>`.
-- **No:** JavaScript (la carpeta `js/` queda vacía; ni `<script>` ni `onclick`), frameworks, librerías, CDNs ni preprocesadores. No calcules, filtres ni busques. Usa los valores del Figma, tal cual.
-- Contadores, chips y buscadores: déjalos dibujados, sin comportamiento.
-- Si dudas, déjalo fijo.
+Cada integrante edita **solo sus archivos**. Lo marcado como compartido se cambia con un PR pequeño y
+avisando al grupo, porque lo usan todos.
+
+| Archivo | Responsable |
+|---|---|
+| `index.html`, `terminos.html`, `css/landing.css`, `js/landing.js`, `js/i18n.js`, `netlify.toml` | Carlos |
+| `pages/auth/*`, `pages/estudiante/perfil.html`, `css/acceso.css`, `css/perfil.css`, `js/validacion.js`, `js/auth.js`, `js/perfil.js` | Santiago |
+| `pages/estudiante/*` (07 a 13), `css/estudiante.css`, `js/habitaciones.js`, `js/visitas.js` | Jeremy |
+| `pages/anfitrion/*`, `css/anfitrion.css`, `css/asistente.css`, `js/anfitrion.js`, `js/agent.js`, `netlify/functions/chat.js` | Williams |
+| `css/base.css`, `css/app.css`, `css/styles.css`, `js/localstorage.js`, `js/datos.js`, `SPEC.md` | **Compartido** |
+
+## Contrato de datos (localStorage)
+
+Todo se lee con `leerDatos(clave, datosIniciales)` y se guarda con `guardarDatos(clave, lista)`. Los datos
+iniciales están en `js/datos.js`. Las ramas del Sprint 2 solo encajan si todas respetan esta forma.
+
+| Clave | Contenido |
+|---|---|
+| `rf_usuarios` | `[{ id, nombre, correo, contrasena, rol, verificado, celular, carrera, sobreMi, horario?, preferencias }]` |
+| `rf_sesion_actual` | `{ id, nombre, correo, rol }` o `null` si no hay sesión. Se lee con `leerDatos("rf_sesion_actual", null)` |
+| `rf_habitaciones` | `[{ id, anfitrionId, titulo, distrito, precio, minutos, campus, servicios: [], imagen, disponible, descripcion }]` |
+| `rf_visitas` | `[{ id, habitacionId, estudianteId, fecha: "AAAA-MM-DD", hora: "HH:MM", mensaje, estado }]` |
+| `rf_favoritos` | `[{ usuarioId, habitacionId }]` |
+| `rf_idioma` | `"es_419"` o `"en_US"` |
+
+- `rol`: `"estudiante"`, `"anfitrion"` o `null` (cuenta creada sin elegir rol todavía).
+- `estado` de una visita: `"Pendiente"`, `"Confirmada"`, `"Rechazada"` o `"Cancelada"`.
+- `preferencias`: `{ descanso, visitas, limpieza, ruido, mascotas }` con estos valores:
+  `descanso` `antes-23 | 23-01 | despues-01` · `visitas` `nunca | ocasionales | frecuentes` ·
+  `limpieza` `diaria | 2-semana | semanal` · `ruido` `bajo | moderado | indiferente` ·
+  `mascotas` `tiene | acepta | sin`. Los anfitriones tienen `preferencias: null`.
+- Los **interesados** de una habitación no se guardan aparte: son los estudiantes que tienen una visita en ella.
+- `imagen` es solo el nombre del archivo en `img/`; cada página le antepone su ruta relativa.
+- Los `id` nuevos se generan con `Date.now()`.
+- La habitación que abre el detalle o la solicitud va en la URL: `detalle-habitacion.html?id=3`.
+- Usuarios de prueba: `maria.lopez@upc.edu.pe` (estudiante) y `andrea.rios@gmail.com` (anfitriona), contraseña `12345678`.
+
+## Cómo se cargan los scripts
+
+Al final de cada página, con `defer` y en este orden. Cada página carga solo lo que usa:
+
+```html
+<script defer src="../../js/localstorage.js"></script>
+<script defer src="../../js/datos.js"></script>
+<script defer src="../../js/i18n.js"></script>
+<script defer src="../../js/validacion.js"></script>   <!-- si la página tiene formulario -->
+<script defer src="../../js/auth.js"></script>
+<script defer src="../../js/<area>.js"></script>
+<script defer src="../../js/agent.js"></script>        <!-- si la página muestra el asistente -->
+```
+
+Son scripts clásicos que comparten el ámbito global: **dos archivos no pueden declarar el mismo nombre**.
+Antes de crear una función, búscala en `js/`.
 
 ## Reglas
-- **Archivos:** un `.html` por pantalla dentro de la carpeta de su grupo en `pages/`, y un solo `css/styles.css` para todo el sitio. Nombres en minúsculas y guiones.
-- **HTML:** semántico (`header`, `nav`, `main`, `section`, `footer`), un solo `<h1>` por página, `alt` en todas las imágenes y `<label>` en cada campo.
-- **CSS:** clases con nombres claros (estilo BEM), sin estilos inline ni `!important`. Colores, fuentes y espacios van como variables al inicio de `css/styles.css`, y los estilos de cada pantalla van en su propia sección con un comentario.
-- **Formularios:** cada campo con su `<label>`, `name` y validación HTML. El mensaje de error va debajo del campo, en el idioma del Figma.
-- **Navegación:** todos los botones y enlaces usan `<a href>`, también el que envía un formulario.
-- **Rutas:** son relativas. `index.html` usa `css/styles.css` e `img/...`. Las páginas de `pages/<grupo>/` usan `../../css/styles.css` e `../../img/...`. Para ir a otra página de otro grupo: `../estudiante/explorar.html`; para volver al inicio: `../../index.html`.
-- **Landing (index.html):** es una sola página en la raíz, fuera de `pages/`. Lleva su propia cabecera y pie, y sus botones salen hacia los demás grupos.
-- **Responsive:** el Figma trae dos diseños por pantalla, escritorio y móvil. Impleméntalos en el mismo `.html` con `@media` en `css/styles.css`: empieza por el móvil y usa `@media (min-width: 768px)` para el escritorio. Usa Flexbox o Grid, sin archivos ni páginas aparte para móvil.
-- **Diseño:** respeta el Figma en ambos tamaños y usa las variables de `css/styles.css`.
-- **Pantallas alternativas** (error, vacío, rechazo): son estados de la misma pantalla, no páginas nuevas. Por ahora solo los errores de formulario.
+
+- **JavaScript:** puro, sin librerías, frameworks ni CDNs. Funciones flecha con nombre. `addEventListener`,
+  nunca `onclick` en el HTML. Para texto que viene de datos o del modelo, `textContent`, no `innerHTML`.
+- **Formularios:** el botón que envía es `<button type="submit">`, no un `<a href>`, y el `<form>` no lleva
+  `method="dialog"`. Se valida con la Constraint Validation API de `js/validacion.js`; el mensaje de error
+  va en el elemento que nombra `aria-describedby` del campo, y el campo inválido lleva `aria-invalid="true"`.
+- **Estados visibles:** toda acción muestra su resultado (mensaje, cambio de estado, lista actualizada) sin
+  recargar. Los estados vacío y de error son estados de la misma pantalla, no páginas nuevas.
+- **API e IA:** las llamadas de red usan `fetch` con `async/await`, revisan `response.ok` y van en `try/catch`
+  con un mensaje visible si fallan. La clave de la API **nunca** va en `js/`: solo en `.env` y en Netlify.
+- **i18n:** todo texto visible lleva `data-i18n="area.clave"` y sus dos traducciones con `agregarTextos`
+  en el JS del área. Atributos: `data-i18n-aria` y `data-i18n-placeholder`.
+- **a11y:** `aria-label` en botones de solo ícono, `aria-live="polite"` en mensajes que aparecen solos,
+  `aria-current="page"` en el menú y foco visible.
+- **CSS:** cada área escribe solo en su archivo y usa solo `var(--…)` de `base.css`. Nada de colores,
+  fuentes, tamaños ni radios sueltos. Sin estilos inline ni `!important`. Mobile first con
+  `@media (min-width: 768px)`.
+- **HTML:** semántico, un solo `<h1>` por página, `alt` en imágenes y `<label>` en cada campo.
+- **Rutas:** relativas. `index.html` usa `css/`, `js/` e `img/`; las páginas de `pages/<grupo>/` usan `../../`.
+- **Footer:** la landing y cada pantalla de la app enlazan `terminos.html`.
+- **Git:** una rama `feature/s2-…` por integrante desde `develop`, PR a `develop` revisado por otro integrante.
+  Commits en Conventional Commits (`feat(anfitrion): …`), hechos por el integrante con su propia cuenta,
+  sin `Co-Authored-By`.
 - Si dudas, pregunta. No inventes pantallas.

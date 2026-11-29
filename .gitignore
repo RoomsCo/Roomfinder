@@ -5,6 +5,7 @@ Thumbs.db
 # Editor
 .vscode/
 
-# Dependencias y secretos
+# Dependencias, secretos y Netlify local
 node_modules/
 .env
+.netlify/
