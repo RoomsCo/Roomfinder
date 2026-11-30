@@ -13,23 +13,23 @@
             <span class="app-brand__name">RoomFinder</span>
         </a>
         <nav class="app-nav" aria-label="Navegación del estudiante">
-            <a class="app-nav__link" href="explorar.html">Explorar</a>
-            <a class="app-nav__link app-nav__link--active" href="favoritos.html" aria-current="page">Favoritos</a>
-            <a class="app-nav__link" href="mis-solicitudes.html">Mis solicitudes</a>
-            <a class="app-nav__link" href="#">Ayuda</a>
+            <a class="app-nav__link" href="explorar.html" data-i18n="nav.explorar">Explorar</a>
+            <a class="app-nav__link app-nav__link--active" href="favoritos.html" aria-current="page" data-i18n="nav.favoritos">Favoritos</a>
+            <a class="app-nav__link" href="mis-solicitudes.html" data-i18n="nav.solicitudes">Mis solicitudes</a>
+            <a class="app-nav__link" href="#" data-i18n="nav.ayuda">Ayuda</a>
         </nav>
         <a class="app-user" href="perfil.html">
             <img src="../../img/icon-circle-check.svg" alt="" width="14" height="14">
-            <span>María</span>
+            <span id="nombre-usuario">María</span>
         </a>
         <details class="app-header__menu student-menu">
-            <summary class="student-menu__toggle" aria-label="Menú de navegación">
+            <summary class="student-menu__toggle" aria-label="Menú de navegación" data-i18n-aria="nav.menu">
                 <img src="../../img/icon-menu.svg" alt="" width="20" height="20">
             </summary>
             <nav class="student-menu__nav" aria-label="Navegación móvil del estudiante">
-                <a class="student-menu__link" href="explorar.html">Explorar</a>
-                <a class="student-menu__link" href="favoritos.html" aria-current="page">Favoritos</a>
-                <a class="student-menu__link" href="mis-solicitudes.html">Mis solicitudes</a>
+                <a class="student-menu__link" href="explorar.html" data-i18n="nav.explorar">Explorar</a>
+                <a class="student-menu__link" href="favoritos.html" aria-current="page" data-i18n="nav.favoritos">Favoritos</a>
+                <a class="student-menu__link" href="mis-solicitudes.html" data-i18n="nav.solicitudes">Mis solicitudes</a>
             </nav>
         </details>
     </header>
@@ -37,88 +37,33 @@
     <main class="app-main">
         <section class="page-head">
             <div class="page-head__text">
-                <h1 class="page-head__title">Comparar habitaciones</h1>
-                <p id="nota-comparacion" class="page-head__subtitle compare-note">Tiempos calculados desde UPC Monterrico en transporte público.</p>
+                <h1 class="page-head__title" data-i18n="comparar.titulo">Comparar habitaciones</h1>
+                <p id="nota-comparacion" class="page-head__subtitle compare-note" data-i18n="comparar.nota">Tiempos calculados desde UPC Monterrico.</p>
             </div>
-            <a class="app-button app-button--secondary page-head__action" href="#">Cambiar campus</a>
+            <a class="app-button app-button--secondary page-head__action" href="favoritos.html" data-i18n="comparar.editar">Editar selección</a>
         </section>
 
-        <div class="compare">
+        <div class="compare" id="comparar-tabla">
             <table class="compare__table" aria-label="Comparación de las habitaciones guardadas">
-                <thead>
-                    <tr>
-                        <th class="compare__label compare__label--head" scope="col">Criterio</th>
-                        <th class="compare__room" scope="col">
-                            <img class="compare__photo" src="../../img/habitacion-luminosa.jpg" alt="Habitación luminosa" width="486" height="96">
-                            <div class="compare__heading">
-                                <span class="compare__name">Habitación luminosa <span class="compare__name-place">cerca a UPC</span></span>
-                                <a class="compare__remove" href="favoritos.html" aria-label="Quitar Habitación luminosa cerca a UPC de la comparación">
-                                    <img src="../../img/icon-x.svg" alt="" width="14" height="14">
-                                </a>
-                            </div>
-                        </th>
-                        <th class="compare__room" scope="col">
-                            <img class="compare__photo" src="../../img/cuarto-bano-propio.jpg" alt="Cuarto con baño propio" width="486" height="96">
-                            <div class="compare__heading">
-                                <span class="compare__name">Cuarto con baño propio</span>
-                                <a class="compare__remove" href="favoritos.html" aria-label="Quitar Cuarto con baño propio de la comparación">
-                                    <img src="../../img/icon-x.svg" alt="" width="14" height="14">
-                                </a>
-                            </div>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Precio mensual</th>
-                        <td class="compare__cell compare__cell--strong">S/ 980</td>
-                        <td class="compare__cell compare__cell--strong">S/ 1,100</td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Tiempo al campus</th>
-                        <td class="compare__cell compare__cell--strong">18 min · 1 bus</td>
-                        <td class="compare__cell compare__cell--strong">12 min · a pie</td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Distrito</th>
-                        <td class="compare__cell">Santiago de <span class="compare__district-end">Surco</span></td>
-                        <td class="compare__cell">Santiago de <span class="compare__district-end">Surco</span></td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Servicios incluidos</th>
-                        <td class="compare__cell">Wi-Fi, agua, limpieza</td>
-                        <td class="compare__cell">Wi-Fi, agua, luz</td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Baño</th>
-                        <td class="compare__cell">Compartido</td>
-                        <td class="compare__cell">Propio</td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Visitas</th>
-                        <td class="compare__cell">Hasta 9 p. m.</td>
-                        <td class="compare__cell">Hasta 10 p. m.</td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Disponible desde</th>
-                        <td class="compare__cell">Ahora</td>
-                        <td class="compare__cell">Ahora</td>
-                    </tr>
-                    <tr class="compare__row">
-                        <th class="compare__label" scope="row">Compatibilidad</th>
-                        <td class="compare__cell">86 %</td>
-                        <td class="compare__cell">78 %</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td class="compare__label"></td>
-                        <td class="compare__cell"><a class="app-button app-button--primary app-button--block" href="solicitar-visita.html" aria-label="Solicitar visita a Habitación luminosa cerca a UPC"><span class="compare__visit-desktop">Solicitar visita</span><span class="compare__visit-mobile">Visitar</span></a></td>
-                        <td class="compare__cell"><a class="app-button app-button--primary app-button--block" href="solicitar-visita.html" aria-label="Solicitar visita a Cuarto con baño propio"><span class="compare__visit-desktop">Solicitar visita</span><span class="compare__visit-mobile">Visitar</span></a></td>
-                    </tr>
-                </tfoot>
+                <thead><tr id="comparar-cabecera"></tr></thead>
+                <tbody id="comparar-cuerpo"></tbody>
+                <tfoot id="comparar-pie"></tfoot>
             </table>
         </div>
+
+        <section class="explore-empty" id="comparar-vacio" aria-live="polite" hidden>
+            <p class="explore-empty__title" data-i18n="comparar.vacio.titulo">Elige al menos 2 habitaciones</p>
+            <p class="explore-empty__text" data-i18n="comparar.vacio.texto">Marca 2 o 3 de tus favoritas para compararlas.</p>
+            <a class="app-button app-button--primary" href="favoritos.html" data-i18n="comparar.vacio.boton">Ir a mis favoritos</a>
+        </section>
     </main>
+
+    <footer class="student-footer">
+        <a class="student-footer__link" href="../../terminos.html" data-i18n="nav.terminos">Términos de Servicio</a>
+    </footer>
+    <script defer src="../../js/localstorage.js"></script>
+    <script defer src="../../js/datos.js"></script>
+    <script defer src="../../js/i18n.js"></script>
+    <script defer src="../../js/habitaciones.js"></script>
 </body>
 </html>

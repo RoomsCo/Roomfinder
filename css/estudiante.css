@@ -1544,3 +1544,269 @@
     color: #0f766e;
 }
 
+/* ==========================================================================
+   Estudiante: explorar · botón de favorito y estado vacío (Sprint 2)
+   ========================================================================== */
+
+.page-explore .room-card__fav {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.page-explore .room-card__fav:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.explore-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-10) var(--space-4);
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.explore-empty[hidden] {
+    display: none;
+}
+
+.explore-empty__title {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+}
+
+.explore-empty__text {
+    margin-bottom: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--font-size-label);
+}
+
+
+/* ==========================================================================
+   Estudiante: base común de las pantallas 07 a 13 (Sprint 2)
+   ========================================================================== */
+
+/* Un elemento con [hidden] debe ocultarse aunque su clase defina display */
+body.app [hidden] {
+    display: none;
+}
+
+.student-footer {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-6) var(--page-gutter);
+    border-top: 1px solid var(--color-border);
+}
+
+.student-footer__link {
+    color: var(--color-muted);
+    font-size: var(--font-size-caption);
+}
+
+.student-footer__link:hover,
+.student-footer__link:focus-visible {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* Toast de confirmación: aparece sin recargar */
+.student-toast {
+    position: fixed;
+    z-index: 20;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    left: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-text);
+    color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-label);
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .student-toast {
+        left: auto;
+        max-width: 360px;
+    }
+}
+
+/* ==========================================================================
+   Estudiante: tarjetas con la foto como protagonista (heurística 8)
+   ========================================================================== */
+
+.page-explore .room-card,
+.page-favorites .room-card {
+    overflow: hidden;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    animation: tarjeta-aparece 200ms ease both;
+}
+
+.page-explore .room-card:hover,
+.page-favorites .room-card:hover {
+    transform: translateY(calc(-1 * var(--space-1)));
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.page-explore .room-card__media,
+.page-favorites .room-card__media {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.page-explore .room-card__photo,
+.page-favorites .room-card__photo {
+    transition: transform 240ms ease;
+}
+
+.page-explore .room-card:hover .room-card__photo,
+.page-favorites .room-card:hover .room-card__photo {
+    transform: scale(1.04);
+}
+
+.page-explore .room-card__price,
+.page-favorites .room-card__price {
+    color: var(--color-primary);
+    font-size: calc(var(--font-size-h2) * 0.8);
+    line-height: var(--line-height-h2);
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .page-explore .room-card__price,
+    .page-favorites .room-card__price {
+        font-size: var(--font-size-h2);
+    }
+}
+
+.page-explore .room-card__minutes,
+.page-favorites .room-card__minutes {
+    color: var(--color-secondary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.page-explore .room-card__fav:hover img,
+.page-favorites .room-card__fav:hover img {
+    transform: scale(1.15);
+}
+
+.page-explore .room-card__fav img,
+.page-favorites .room-card__fav img {
+    transition: transform 150ms ease;
+}
+
+.page-favorites .room-card__fav {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.page-favorites .room-card__remove {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.page-favorites .room-card__fav:focus-visible,
+.page-favorites .room-card__remove:focus-visible,
+.page-compare .compare__remove:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.page-compare .compare__remove {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.page-favorites .page-head__action[aria-disabled="true"] {
+    background: var(--color-disabled);
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+@keyframes tarjeta-aparece {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-2));
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-explore .room-card,
+    .page-favorites .room-card {
+        animation: none;
+        transition: none;
+    }
+
+    .page-explore .room-card:hover,
+    .page-favorites .room-card:hover,
+    .page-explore .room-card:hover .room-card__photo,
+    .page-favorites .room-card:hover .room-card__photo {
+        transform: none;
+    }
+
+    .page-explore .room-card__photo,
+    .page-favorites .room-card__photo,
+    .page-explore .room-card__fav img,
+    .page-favorites .room-card__fav img {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   Estudiante: detalle · galería de una foto y estado de error
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    .page-detail .gallery.gallery--single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.page-detail .detail-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-12) var(--space-4);
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.page-detail .detail-error__title {
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-h2);
+    font-weight: var(--font-weight-semibold);
+}
+
+.page-detail .detail-error__text {
+    color: var(--color-muted);
+}
+
+.page-detail .detail__rules-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.page-detail .detail__price {
+    color: var(--color-primary);
+}
