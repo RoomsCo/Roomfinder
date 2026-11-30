@@ -1810,3 +1810,136 @@ body.app [hidden] {
 .page-detail .detail__price {
     color: var(--color-primary);
 }
+
+
+/* ==========================================================================
+   Estudiante: solicitar visita, confirmación y mis solicitudes (Sprint 2)
+   ========================================================================== */
+
+.student-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-12) var(--space-4);
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.student-error__title {
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-h2);
+    font-weight: var(--font-weight-semibold);
+}
+
+.student-error__text {
+    color: var(--color-muted);
+}
+
+/* Mensaje de error debajo del campo */
+.student-field-error {
+    color: var(--color-error);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
+/* anfitrion.css marca en rojo cualquier .app-field :invalid; aquí solo se marca tras validar */
+.page-request .app-field:has(.app-field__input:invalid) .app-field__control,
+.page-visits .app-field:has(.app-field__input:invalid) .app-field__control {
+    border-color: var(--color-border);
+}
+
+.page-request .app-field:has(.app-field__input[aria-invalid="true"]) .app-field__control,
+.page-visits .app-field:has(.app-field__input[aria-invalid="true"]) .app-field__control {
+    border-color: var(--color-error);
+}
+
+.chips .student-field-error {
+    flex-basis: 100%;
+}
+
+.chips:has([aria-invalid="true"]) .chip {
+    border-color: var(--color-error);
+}
+
+.page-request .app-field__input[type="date"] {
+    width: 100%;
+    font-family: var(--font-family);
+}
+
+.page-request .app-field__control:focus-within,
+.page-visits .app-field__control:focus-within {
+    border-color: var(--color-primary);
+}
+
+.page-request .chip__input[aria-invalid="true"] + * {
+    color: var(--color-error);
+}
+
+/* Pestañas como botones */
+.page-visits .visits__tab {
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-family);
+}
+
+.page-visits .visits__tab:focus-visible,
+.page-visits .visit-card__cancel:focus-visible,
+.page-visits .reschedule__title:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.page-visits .visits__tab--active {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.page-visits .visit-card__cancel {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.page-visits .visit-card__late,
+.page-visits .visit-card__confirm {
+    color: var(--color-muted);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
+.page-visits .visit-card__confirm {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+.page-visits .visits__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.page-visits .visit-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.page-visits .visit-card--selected {
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+@media (min-width: 1100px) {
+    .page-visits .visits__layout.visits__layout--sin-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-visits .visit-card {
+        transition: none;
+    }
+}
