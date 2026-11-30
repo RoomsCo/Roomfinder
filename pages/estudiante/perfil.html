@@ -1,136 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-419">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil y preferencias | RoomFinder</title>
-    <link rel="stylesheet" href="../../css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil y preferencias | RoomFinder</title>
+<link rel="stylesheet" href="../../css/styles.css">
 </head>
-<body class="app">
-    <header class="app-header">
-        <a class="app-brand" href="explorar.html">
-            <img class="app-brand__mark" src="../../img/logo-mark.svg" alt="" width="32" height="32">
-            <span class="app-brand__name">RoomFinder</span>
-        </a>
-        <nav class="app-nav" aria-label="Navegación del estudiante">
-            <a class="app-nav__link" href="explorar.html">Explorar</a>
-            <a class="app-nav__link" href="favoritos.html">Favoritos</a>
-            <a class="app-nav__link" href="mis-solicitudes.html">Mis solicitudes</a>
-            <a class="app-nav__link" href="#">Ayuda</a>
-        </nav>
-        <a class="app-user" href="perfil.html">
-            <img src="../../img/icon-circle-check.svg" alt="" width="14" height="14">
-            <span>María</span>
-        </a>
-        <a class="app-header__menu" href="#menu" aria-label="Abrir menú">
-            <img src="../../img/icon-menu.svg" alt="" width="20" height="20">
-        </a>
-    </header>
-
-    <nav id="menu" class="mobile-menu" aria-label="Menú del estudiante">
-        <p class="mobile-menu__greeting">Hola, María</p>
-        <a class="mobile-menu__link" href="explorar.html">Explorar</a>
-        <a class="mobile-menu__link" href="favoritos.html">Favoritos</a>
-        <a class="mobile-menu__link" href="mis-solicitudes.html">Mis solicitudes</a>
-        <a class="mobile-menu__link" href="perfil.html" aria-current="page">Mi perfil</a>
-        <a class="mobile-menu__link" href="#">Ayuda</a>
-        <a class="mobile-menu__link" href="../auth/login.html">Cerrar sesión</a>
-    </nav>
-
-    <main class="app-main app-main--profile">
-        <aside class="profile-card" aria-label="Tu perfil">
-            <div class="profile-card__person">
-                <span class="avatar avatar--large"></span>
-                <div>
-                    <p class="profile-card__name">María López Quispe</p>
-                    <p class="profile-card__career">Ingeniería de Software · UPC</p>
-                </div>
-            </div>
-            <span class="badge badge--teal"><img src="../../img/icon-shield-check.svg" alt="" width="14" height="14">Estudiante verificada · correo UPC</span>
-            <nav class="profile-menu" aria-label="Secciones del perfil">
-                <a class="profile-menu__link" href="#datos">Datos personales<img src="../../img/icon-chevron-right.svg" alt="" width="16" height="16"></a>
-                <a class="profile-menu__link profile-menu__link--active" href="#preferencias">Preferencias de convivencia<img src="../../img/icon-chevron-right.svg" alt="" width="16" height="16"></a>
-                <a class="profile-menu__link" href="#">Seguridad<img src="../../img/icon-chevron-right.svg" alt="" width="16" height="16"></a>
-            </nav>
-        </aside>
-
-        <form class="profile" action="perfil.html">
-            <section class="panel" id="datos" aria-labelledby="datos-titulo">
-                <h1 class="panel__title" id="datos-titulo">Datos personales</h1>
-                <div class="form-grid">
-                <div class="app-field">
-                    <label class="app-field__label" for="nombre">Nombres y apellidos</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="nombre" name="nombre" type="text" value="María López Quispe" required>
-                    </div>
-                </div>
-                <div class="app-field">
-                    <label class="app-field__label" for="correo">Correo universitario</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="correo" name="correo" type="email" value="maria.lopez@upc.edu.pe" disabled>
-                        <img class="app-field__icon" src="../../img/icon-circle-check-muted.svg" alt="" width="18" height="18">
-                    </div>
-                    <p class="app-field__hint">Verificado. No se puede editar.</p>
-                </div>
-                <div class="app-field">
-                    <label class="app-field__label" for="celular">Celular</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="celular" name="celular" type="tel" value="987 654 321" required>
-                    </div>
-                </div>
-                <div class="app-field">
-                    <label class="app-field__label" for="carrera">Carrera y ciclo</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="carrera" name="carrera" type="text" value="Ingeniería de Software · 6.º ciclo">
-                    </div>
-                </div>
-                    <div class="app-field form-grid__wide">
-                        <label class="app-field__label" for="sobre-mi">Sobre mí</label>
-                        <textarea class="app-field__input app-field__input--area" id="sobre-mi" name="sobre-mi" rows="2">Estudio de día y trabajo medio tiempo. Busco un ambiente tranquilo.</textarea>
-                    </div>
-                </div>
-            </section>
-
-            <section class="panel" id="preferencias" aria-labelledby="preferencias-titulo">
-                <h2 class="panel__title" id="preferencias-titulo">Preferencias de convivencia</h2>
-                <p class="panel__text">Las usamos para calcular tu compatibilidad con cada habitación.</p>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Horario de descanso</legend>
-                    <label class="chip" for="descanso-antes-11"><input class="chip__input" id="descanso-antes-11" name="descanso" type="radio" value="antes-11">Antes de 11 p. m.</label>
-                    <label class="chip" for="descanso-11-1"><input class="chip__input" id="descanso-11-1" name="descanso" type="radio" value="11-1" checked>11 p. m. a 1 a. m.</label>
-                    <label class="chip" for="descanso-despues-1"><input class="chip__input" id="descanso-despues-1" name="descanso" type="radio" value="despues-1">Después de 1 a. m.</label>
-                </fieldset>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Visitas</legend>
-                    <label class="chip" for="visitas-nunca"><input class="chip__input" id="visitas-nunca" name="visitas" type="radio" value="nunca">Nunca</label>
-                    <label class="chip" for="visitas-ocasionales"><input class="chip__input" id="visitas-ocasionales" name="visitas" type="radio" value="ocasionales" checked>Ocasionales</label>
-                    <label class="chip" for="visitas-frecuentes"><input class="chip__input" id="visitas-frecuentes" name="visitas" type="radio" value="frecuentes">Frecuentes</label>
-                </fieldset>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Limpieza de áreas comunes</legend>
-                    <label class="chip" for="limpieza-diaria"><input class="chip__input" id="limpieza-diaria" name="limpieza" type="radio" value="diaria">Diaria</label>
-                    <label class="chip" for="limpieza-2-semana"><input class="chip__input" id="limpieza-2-semana" name="limpieza" type="radio" value="2-semana" checked>2 veces por semana</label>
-                    <label class="chip" for="limpieza-semanal"><input class="chip__input" id="limpieza-semanal" name="limpieza" type="radio" value="semanal">Semanal</label>
-                </fieldset>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Ruido</legend>
-                    <label class="chip" for="ruido-bajo"><input class="chip__input" id="ruido-bajo" name="ruido" type="radio" value="bajo" checked>Bajo</label>
-                    <label class="chip" for="ruido-moderado"><input class="chip__input" id="ruido-moderado" name="ruido" type="radio" value="moderado">Moderado</label>
-                    <label class="chip" for="ruido-indiferente"><input class="chip__input" id="ruido-indiferente" name="ruido" type="radio" value="indiferente">Me es indiferente</label>
-                </fieldset>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Mascotas</legend>
-                    <label class="chip" for="mascotas-tengo"><input class="chip__input" id="mascotas-tengo" name="mascotas" type="radio" value="tengo">Tengo mascota</label>
-                    <label class="chip" for="mascotas-acepto"><input class="chip__input" id="mascotas-acepto" name="mascotas" type="radio" value="acepto" checked>No tengo, pero acepto</label>
-                    <label class="chip" for="mascotas-sin"><input class="chip__input" id="mascotas-sin" name="mascotas" type="radio" value="sin">Prefiero sin mascotas</label>
-                </fieldset>
-            </section>
-
-            <div class="form-actions">
-                <a class="app-button app-button--secondary" href="explorar.html">Cancelar</a>
-                <a class="app-button app-button--primary" href="perfil.html">Guardar cambios</a>
-            </div>
-        </form>
-    </main>
+<body class="rf-profile">
+<a class="rf-skip" href="#contenido" data-i18n="acceso.skip">Ir al contenido</a><header class="rf-header"><a class="rf-brand" href="../../index.html"><span class="rf-brand-mark"><img src="../../img/auth/map-pin-house.svg" width="24" height="24" alt=""></span>RoomFinder</a><label class="rf-language"><span data-i18n="acceso.language">Idioma</span><select id="rf-language" aria-label="Idioma" data-i18n-aria="acceso.language"><option value="es_419">Español</option>
+<option value="en_US">English</option></select></label></header>
+<details class="rf-mobile-nav"><summary data-i18n="acceso.menu">Menú</summary><nav><a data-i18n="acceso.explore" class="rf-link" href="explorar.html">Explorar</a><a data-i18n="acceso.favorites" class="rf-link" href="favoritos.html">Favoritos</a><a data-i18n="acceso.requests" class="rf-link" href="mis-solicitudes.html">Mis solicitudes</a><a data-i18n="acceso.profile" href="perfil.html" aria-current="page">Perfil y preferencias</a><button data-i18n="acceso.logout" type="button" class="rf-link" data-logout>Cerrar sesión</button></nav></details><nav class="rf-desktop-nav"><a data-i18n="acceso.explore" class="rf-link" href="explorar.html">Explorar</a><a data-i18n="acceso.favorites" class="rf-link" href="favoritos.html">Favoritos</a><a data-i18n="acceso.requests" class="rf-link" href="mis-solicitudes.html">Mis solicitudes</a><a data-i18n="acceso.profile" href="perfil.html" aria-current="page">Perfil y preferencias</a><button data-i18n="acceso.logout" type="button" class="rf-link" data-logout>Cerrar sesión</button></nav>
+<main id="contenido" class="rf-profile-layout"><aside class="rf-profile-summary"><span class="rf-avatar" aria-hidden="true" id="profile-initials"></span><p class="rf-profile-name" data-user-name></p>
+<p id="profile-career"></p>
+<p class="rf-badge" data-i18n="acceso.verified">Estudiante verificado · demostración</p>
+<a href="#datos" data-i18n="acceso.personal">Datos personales</a><a href="#preferencias" data-i18n="acceso.preferences">Preferencias de convivencia</a><details class="rf-help"><summary data-i18n="acceso.help">Ayuda</summary><p data-i18n="acceso.profileHelp">Edita tus datos y elige una opción por preferencia. Guarda al terminar. Descartar cambios recupera la última versión guardada.</p></details></aside>
+<section class="rf-profile-content"><h1 data-i18n="acceso.profile">Perfil y preferencias</h1>
+<p class="rf-subtitle" data-i18n="acceso.profileSub">Cuéntanos cómo te gusta vivir. Tus preferencias ayudan a comparar habitaciones.</p>
+<form id="profile-form" class="rf-form" novalidate>
+<section class="rf-panel" id="datos"><h2 data-i18n="acceso.personal">Datos personales</h2>
+<div class="rf-personal-grid">
+<div class="rf-field">
+<label for="nombre" data-i18n="acceso.field-nombre-Nombres y apellidos">Nombres y apellidos</label>
+    <div class="rf-input-wrap"><input id="nombre" name="nombre" type="text" aria-describedby="nombre-error" required autocomplete="name" maxlength="100"></div>
+    <p class="rf-field-error" id="nombre-error" data-validation-error hidden></p>
+</div>
+<div class="rf-field">
+<label for="correo" data-i18n="acceso.field-correo-Correo universitario">Correo universitario</label>
+    <div class="rf-input-wrap"><input id="correo" name="correo" type="email" aria-describedby="correo-hint correo-error" readonly autocomplete="email"></div>
+    <p data-i18n="acceso.correoHintCorreo verificado. No se puede editar desde el perfil." id="correo-hint" class="rf-hint">Correo verificado. No se puede editar desde el perfil.</p>
+<p class="rf-field-error" id="correo-error" data-validation-error hidden></p>
+</div>
+<div class="rf-field">
+<label for="celular" data-i18n="acceso.field-celular-Celular">Celular</label>
+    <div class="rf-input-wrap"><input id="celular" name="celular" type="tel" aria-describedby="celular-hint celular-error" required inputmode="numeric" pattern="[0-9]{9}" maxlength="9" autocomplete="tel"></div>
+    <p data-i18n="acceso.celularHint9 dígitos, sin espacios." id="celular-hint" class="rf-hint">9 dígitos, sin espacios.</p>
+<p class="rf-field-error" id="celular-error" data-validation-error hidden></p>
+</div>
+<div class="rf-field">
+<label for="carrera" data-i18n="acceso.field-carrera-Carrera y ciclo">Carrera y ciclo</label>
+    <div class="rf-input-wrap"><input id="carrera" name="carrera" type="text" aria-describedby="carrera-error" required maxlength="120"></div>
+    <p class="rf-field-error" id="carrera-error" data-validation-error hidden></p>
+</div>
+<div class="rf-field rf-wide">
+<label for="sobreMi" data-i18n="acceso.about">Sobre mí</label><textarea id="sobreMi" name="sobreMi" maxlength="500" rows="3" aria-describedby="sobreMi-error"></textarea><p id="sobreMi-error" class="rf-field-error" data-validation-error hidden></p>
+</div>
+</div></section><section class="rf-panel" id="preferencias"><h2 data-i18n="acceso.preferences">Preferencias de convivencia</h2>
+<fieldset class="rf-preference">
+<legend data-i18n="acceso.descanso">Horario de descanso</legend>
+<div class="rf-chips">
+<label class="rf-chip" for="descanso-antes-23"><input id="descanso-antes-23" type="radio" name="descanso" value="antes-23" required aria-describedby="descanso-error"><span data-i18n="acceso.descansoantes-23">Antes de las 11 p. m.</span></label><label class="rf-chip" for="descanso-23-01"><input id="descanso-23-01" type="radio" name="descanso" value="23-01" required aria-describedby="descanso-error"><span data-i18n="acceso.descanso23-01">De 11 p. m. a 1 a. m.</span></label><label class="rf-chip" for="descanso-despues-01"><input id="descanso-despues-01" type="radio" name="descanso" value="despues-01" required aria-describedby="descanso-error"><span data-i18n="acceso.descansodespues-01">Después de la 1 a. m.</span></label>
+</div>
+<p id="descanso-error" class="rf-field-error" data-validation-error hidden></p>
+</fieldset>
+<fieldset class="rf-preference">
+<legend data-i18n="acceso.visitas">Visitas</legend>
+<div class="rf-chips">
+<label class="rf-chip" for="visitas-nunca"><input id="visitas-nunca" type="radio" name="visitas" value="nunca" required aria-describedby="visitas-error"><span data-i18n="acceso.visitasnunca">Nunca</span></label><label class="rf-chip" for="visitas-ocasionales"><input id="visitas-ocasionales" type="radio" name="visitas" value="ocasionales" required aria-describedby="visitas-error"><span data-i18n="acceso.visitasocasionales">Ocasionales</span></label><label class="rf-chip" for="visitas-frecuentes"><input id="visitas-frecuentes" type="radio" name="visitas" value="frecuentes" required aria-describedby="visitas-error"><span data-i18n="acceso.visitasfrecuentes">Frecuentes</span></label>
+</div>
+<p id="visitas-error" class="rf-field-error" data-validation-error hidden></p>
+</fieldset>
+<fieldset class="rf-preference">
+<legend data-i18n="acceso.limpieza">Limpieza de áreas comunes</legend>
+<div class="rf-chips">
+<label class="rf-chip" for="limpieza-diaria"><input id="limpieza-diaria" type="radio" name="limpieza" value="diaria" required aria-describedby="limpieza-error"><span data-i18n="acceso.limpiezadiaria">Diaria</span></label><label class="rf-chip" for="limpieza-2-semana"><input id="limpieza-2-semana" type="radio" name="limpieza" value="2-semana" required aria-describedby="limpieza-error"><span data-i18n="acceso.limpieza2-semana">2 veces por semana</span></label><label class="rf-chip" for="limpieza-semanal"><input id="limpieza-semanal" type="radio" name="limpieza" value="semanal" required aria-describedby="limpieza-error"><span data-i18n="acceso.limpiezasemanal">Semanal</span></label>
+</div>
+<p id="limpieza-error" class="rf-field-error" data-validation-error hidden></p>
+</fieldset>
+<fieldset class="rf-preference">
+<legend data-i18n="acceso.ruido">Ruido</legend>
+<div class="rf-chips">
+<label class="rf-chip" for="ruido-bajo"><input id="ruido-bajo" type="radio" name="ruido" value="bajo" required aria-describedby="ruido-error"><span data-i18n="acceso.ruidobajo">Bajo</span></label><label class="rf-chip" for="ruido-moderado"><input id="ruido-moderado" type="radio" name="ruido" value="moderado" required aria-describedby="ruido-error"><span data-i18n="acceso.ruidomoderado">Moderado</span></label><label class="rf-chip" for="ruido-indiferente"><input id="ruido-indiferente" type="radio" name="ruido" value="indiferente" required aria-describedby="ruido-error"><span data-i18n="acceso.ruidoindiferente">Me es indiferente</span></label>
+</div>
+<p id="ruido-error" class="rf-field-error" data-validation-error hidden></p>
+</fieldset>
+<fieldset class="rf-preference">
+<legend data-i18n="acceso.mascotas">Mascotas</legend>
+<div class="rf-chips">
+<label class="rf-chip" for="mascotas-tiene"><input id="mascotas-tiene" type="radio" name="mascotas" value="tiene" required aria-describedby="mascotas-error"><span data-i18n="acceso.mascotastiene">Tengo mascota</span></label><label class="rf-chip" for="mascotas-acepta"><input id="mascotas-acepta" type="radio" name="mascotas" value="acepta" required aria-describedby="mascotas-error"><span data-i18n="acceso.mascotasacepta">No tengo, pero acepto</span></label><label class="rf-chip" for="mascotas-sin"><input id="mascotas-sin" type="radio" name="mascotas" value="sin" required aria-describedby="mascotas-error"><span data-i18n="acceso.mascotassin">Prefiero sin mascotas</span></label>
+</div>
+<p id="mascotas-error" class="rf-field-error" data-validation-error hidden></p>
+</fieldset></section><div class="rf-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<div class="rf-profile-actions">
+<button type="button" id="discard-profile" class="rf-secondary" data-i18n="acceso.cancel">Descartar cambios</button><button data-i18n="acceso.save" class="rf-button" type="submit">Guardar cambios</button>
+</div>
+</form></section></main><footer class="rf-footer"><a href="../../terminos.html" data-i18n="acceso.terms">Términos de servicio</a><span>RoomFinder · 2026</span></footer>
+<script defer src="../../js/localstorage.js"></script><script defer src="../../js/datos.js"></script><script defer src="../../js/i18n.js"></script><script defer src="../../js/validacion.js"></script><script defer src="../../js/auth.js"></script><script defer src="../../js/perfil.js"></script>
 </body>
 </html>
