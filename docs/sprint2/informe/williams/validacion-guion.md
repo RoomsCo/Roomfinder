@@ -48,8 +48,8 @@ Ninguna cuenta de estudiante tiene visitas en la habitación 5, así que la regl
 | 13 Mis solicitudes lee `rf_visitas` | Jeremy | En el PR #8, aún sin merge |
 | 17 Interesados lista a los 5 interesados desde `rf_visitas` | Williams | Hecho (lee `rf_visitas`). ⚠️ Falta verlo en el navegador con Renzo |
 | Botón **"Resumir con IA"** en la 17, que abre el asistente | Williams | Hecho |
-| Asistente probado con la clave real | Williams | Hecho en local con `netlify dev` (ver el avance). ⚠️ Falta la variable `ANTHROPIC_API_KEY` en Netlify |
-| Mapa de la 19 | Williams | ⚠️ Falta la variable `GOOGLE_MAPS_KEY` en Netlify |
+| Asistente probado con la clave real | Williams | Hecho en local con `netlify dev` (ver el avance). Al desplegar, Williams carga su `ANTHROPIC_API_KEY` en Netlify |
+| Mapa de la 19 | Williams | Al desplegar, Williams carga su `GOOGLE_MAPS_KEY` en Netlify |
 
 Si algo de esta tabla no está desplegado el día de las entrevistas, la tarea de ese camino no se puede hacer.
 

@@ -2,7 +2,7 @@
 
 ## 2026-11-29 · Función `chat.js` y agente (`agent.js`) con herramientas, chat y voz
 - Archivos: `netlify/functions/chat.js`, `js/agent.js`, `css/asistente.css`, `img/icon-mic.svg` (nuevo, mismo estilo Lucide que los demás íconos)
-- Commit: va en el commit único del Sprint 2 (ver el final). Antes eran 3 commits locales que nunca se subieron; ⚠️ PENDIENTE: poner el hash después del push
+- Commit: `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude` (commit único del Sprint 2, ver el final). Antes eran 3 commits locales que nunca se subieron
 - Historia de usuario: el backlog no tiene una historia propia del asistente por voz (Product Backlog del TB2, 2.2.2). Sus herramientas cubren US06 Buscar habitaciones, US12 Solicitar visita, US18 Comparar interesados y US20 Consultar demanda. (US13 es "Reprogramar o cancelar visita": no corresponde)
 - Capturas: `capturas/williams/asistente-real-anfitrion-1440.png` y `asistente-real-estudiante-1440.png` (con la API real de Claude)
 - Decisiones (lo que te pueden preguntar en la exposición):
@@ -41,7 +41,7 @@
 
 ## 2026-11-30 · 15 Panel del anfitrión con datos reales
 - Archivos: `pages/anfitrion/panel.html`, `js/anfitrion.js` (nuevo), `css/anfitrion.css`
-- Commit: va en el commit único del Sprint 2 (ver el final). ⚠️ PENDIENTE: hash después del push
+- Commit: `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude` (commit único del Sprint 2, ver el final)
 - Historia de usuario: US16 Actualizar publicación ("Marcar ocupada") (Product Backlog del TB2, 2.2.2). El panel en sí no tiene historia propia; las conclusiones del TB2 ya pedían agregar una para marcar una habitación como ocupada
 - Capturas: antes `capturas/williams/antes-15-panel-{1440,375}.png` · después `despues-15-panel-{1440,375}.png`, `-ocupada-1440`, `-vacio-1440`, `-en-us-1440`, `-asistente-{1440,375}`. También quedaron las "antes" de 16 a 19
 - Qué cambió respecto al Sprint 1:
@@ -66,8 +66,8 @@
   - [x] Teclado: Tab recorre menú, tarjetas, botones y aviso con el foco visible
   - [x] Asistente montado: botón visible, bienvenida del anfitrión, foco en el campo, Escape cierra (375 y 1440)
   - [x] Consola sin errores de la pantalla (el único 404 es `favicon.ico`, que el proyecto no tiene)
-  - [ ] ⚠️ PENDIENTE: `data-i18n` en los enlaces del menú (en inglés el menú sigue en español). Se hará en las 5 pantallas a la vez
-  - [ ] ⚠️ PENDIENTE: agregar `auth.js` cuando Santiago lo suba
+  - [x] `data-i18n` en los enlaces del menú, el de escritorio y el móvil, en las 6 pantallas del anfitrión (hecho después, el 1 dic)
+  - [x] `auth.js` agregado en las 6 pantallas del anfitrión (hecho el 1 dic). El archivo es de Santiago y llega con su PR #7
 - IA usada: Claude Code (Claude Opus 5.5)
   - **Williams escribió:** la función `panelCalcularIndicadores` (las 4 cuentas con `filter`, `map`, `Set` y comparación de fechas), todos los cambios de `panel.html` (contenedores con `id`, `data-i18n`, secciones, aviso, toast, scripts) y la regla `.app-note[hidden]`.
   - **IA:** escribió el resto de `anfitrion.js` para esta pantalla (textos, ayudantes, tarjetas, visitas, aviso y toast) y los estilos nuevos; revisó cada intento de Williams y señaló los errores (comillas en `"Pendiente"`, `const` dentro del `return`, `h`/`v` mezclados, `.size`, `!==`, scripts fuera del `<body>`) sin darle la solución; probó la pantalla.
@@ -75,7 +75,7 @@
 
 ## 2026-12-01 · 18 Solicitudes con filtros y aceptar o rechazar
 - Archivos: `pages/anfitrion/solicitudes.html`, `js/anfitrion.js`, `css/anfitrion.css`
-- Commit: va en el commit único del Sprint 2 (ver el final). ⚠️ PENDIENTE: hash después del push
+- Commit: `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude` (commit único del Sprint 2, ver el final)
 - Historia de usuario: US19 Gestionar solicitudes de visita (Product Backlog del TB2, 2.2.2)
 - Capturas: antes `capturas/williams/antes-18-solicitudes-{1440,375}.png` · después `despues-18-solicitudes-{1440,375}.png`
 - Qué cambió respecto al Sprint 1:
@@ -104,7 +104,7 @@
 
 ## 2026-12-01 · 17 Interesados con comparación y "Resumir con IA"
 - Archivos: `pages/anfitrion/interesados.html`, `js/anfitrion.js`, `js/agent.js`, `css/anfitrion.css`
-- Commit: va en el commit único del Sprint 2 (ver el final)
+- Commit: `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude` (commit único del Sprint 2, ver el final)
 - Historia de usuario: US17 Revisar interesado y US18 Comparar interesados (Product Backlog del TB2, 2.2.2)
 - Capturas: antes `capturas/williams/antes-17-interesados-{1440,375}.png` · después `despues-17-interesados-{1440,375}.png`
 - Qué cambió respecto al Sprint 1:
@@ -231,7 +231,7 @@
 
 ## 2026-12-01 · Compatibilidad, Mis publicaciones, Reportes con mapa y menú de cuenta
 - Archivos: `pages/anfitrion/publicacion.html`, `publicaciones.html` (nuevo), `solicitudes.html`, `interesados.html`, `reportes.html`, `js/anfitrion.js`, `js/agent.js`, `css/anfitrion.css`, `netlify/functions/mapa.js` (nuevo), íconos nuevos en `img/`
-- Commit: va en el commit único del Sprint 2 (ver el final)
+- Commit: `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude` (commit único del Sprint 2, ver el final)
 - Historia de usuario: US18 Comparar interesados (compatibilidad), US16 Actualizar publicación (Mis publicaciones: editar y pausar) y US20 Consultar demanda (Reportes con mapa) (Product Backlog del TB2, 2.2.2)
 
 **Qué se hizo**
@@ -253,7 +253,7 @@
   - [x] Mapa con 13 marcadores, sin errores
   - [x] 375 px sin desborde · inglés
   - [x] API real: «¿Cuál me conviene?» recomendó a María (100 %) y explicó por qué Diego y Camila encajan poco
-  - [ ] ⚠️ PENDIENTE: configurar `GOOGLE_MAPS_KEY` en las variables de Netlify (sin ella, la 19 sale sin mapa en la versión desplegada)
+  - [ ] Paso del despliegue: Williams carga **sus propias claves** en las variables de entorno de Netlify, `ANTHROPIC_API_KEY` (asistente) y `GOOGLE_MAPS_KEY` (mapa). No van en el repositorio: el sitio las lee en el servidor (`chat.js` y `mapa.js`)
 
 **IA usada**
 - **Williams:** probó con Chrome y pidió botón para silenciar y voz más rápida; detectó que decía «S» en vez de «soles»; pidió Mis publicaciones, cerrar sesión, imágenes de las personas y otro diseño de Reportes (observación del profesor); propuso la compatibilidad entre los hábitos del estudiante y las reglas del anfitrión para elegir la mejor solicitud con la IA (lo que el grupo había planteado en el documento); pidió el mapa de Google con habitaciones y universidades.
@@ -264,14 +264,14 @@
 **Para el SPEC:**
   - ✅ **Ya está en el SPEC (1 dic):** `habitacion.reglas` y `habitacion.anfitrionVive`, con la regla `reglasDe` (ver la entrada siguiente).
   - ⚠️ Sigue como propuesta: `habitacion.otrasReglas` y `habitacion.dias`.
-  - Jeremy tiene que cambiar su `REGLAS_HABITACION` fija por `reglasDe` (comentario en el PR #8, ⚠️ PENDIENTE de publicar).
+  - Se le pidió a Jeremy cambiar su `REGLAS_HABITACION` fija por `reglasDe`, en un comentario en su PR #8 (1 dic).
 
 - Para el informe: sí
 
 ## 2026-12-01 · Datos de prueba, regla de convivencia y guion de entrevistas
 - Archivos: `js/datos.js` y `SPEC.md` (los dos compartidos: avisar al grupo), `js/anfitrion.js`, `js/agent.js`, `pages/anfitrion/publicacion.html`, `docs/sprint2/informe/williams/validacion-guion.md`
 - Historia de usuario: US05 Registrar preferencias de convivencia y US18 Comparar interesados (Product Backlog del TB2, 2.2.2)
-- Commit: va en el commit único del Sprint 2 (ver el final)
+- Commit: `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude` (commit único del Sprint 2, ver el final)
 - Qué se hizo:
   - **Datos nuevos en `datos.js`** (solo se agregaron, no se cambió nada de lo que había):
     - Habitaciones 5 a 8, todas de Jorge. La 5 (Surco, S/ 890) es la única que cumple la tarea del guion; la 6 (Surco, S/ 870, no disponible), la 7 (Surco, S/ 920) y la 8 (La Molina, S/ 750) sirven para ver si los filtros y el asistente descartan bien.
@@ -298,17 +298,12 @@
     - `crear_publicacion`: si alquila sin reglas → error; con reglas → se guardan en la habitación; con un valor inválido → error; si vive → `reglas: null` y usa el perfil
     - 17 `?id=1` muestra a los 5 interesados, Renzo incluido
     - Consola: solo los 404 de `auth.js` y `validacion.js` (son de Santiago, PR #7, sin merge) y el error del mapa por el puerto (ver abajo)
-  - [ ] ⚠️ PENDIENTE: `netlify dev` tomó el puerto 33249 y la clave de Maps solo permite `localhost:8888` y `8899` → `RefererNotAllowedMapError`. Usar `npx netlify dev --port 8888`
+  - Nota para probar en local: la clave de Maps solo permite `localhost:8888` y `8899`. Si `netlify dev` toma otro puerto (en la prueba tomó el 33249), el mapa da `RefererNotAllowedMapError`. Por eso se usa `npx netlify dev --port 8888`. En Netlify no pasa, porque la clave permite `*.netlify.app`
 - IA usada: Claude Code (Claude Opus 5.5)
   - **Williams:** decidió no usar Edge (todo en Chrome); propuso que las reglas de convivencia dependan de si el anfitrión vive en la casa (roomie) o solo alquila, y pidió más datos para ver mejor cómo se comporta la app.
   - **IA:** encontró que la tarea del guion no tenía solución con los datos, escribió los datos nuevos, el cambio del SPEC, el guion y la regla en `anfitrion.js`, `publicacion.html` y `agent.js`; buscó los números de historia en el Product Backlog del TB2.
 - Para el informe: sí
 
 ## Commit único del Sprint 2
-Ninguno de los commits de `feature/s2-anfitrion` se había subido, así que se juntan en uno (código, SPEC, datos, capturas, avance e informe). `.env` no se sube (está en `.gitignore`). Después del push, poner el hash nuevo donde dice ⚠️ PENDIENTE:
-```
-git reset --soft origin/feature/s2-anfitrion
-git add SPEC.md css js pages img netlify docs/sprint2/williams.md docs/sprint2/capturas/williams docs/sprint2/avance/williams.md docs/sprint2/informe/williams
-git commit -m "feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude (voz, foto y entrevista)"
-git push
-```
+- `048dc75` `feat(anfitrion): pantallas 15 a 19 con datos reales y asistente con Claude`, subido a `origin/feature/s2-anfitrion` el 1 dic.
+- Junta los 5 commits locales que nunca se subieron y todo lo que vino después: código, `SPEC.md`, `datos.js`, capturas, avance e informe. `.env` no se subió (está en `.gitignore`).
