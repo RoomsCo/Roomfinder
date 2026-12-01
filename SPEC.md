@@ -73,7 +73,7 @@ iniciales están en `js/datos.js`. Las ramas del Sprint 2 solo encajan si todas 
 |---|---|
 | `rf_usuarios` | `[{ id, nombre, correo, contrasena, rol, verificado, celular, carrera, sobreMi, horario?, preferencias }]` |
 | `rf_sesion_actual` | `{ id, nombre, correo, rol }` o `null` si no hay sesión. Se lee con `leerDatos("rf_sesion_actual", null)` |
-| `rf_habitaciones` | `[{ id, anfitrionId, titulo, distrito, precio, minutos, campus, servicios: [], imagen, disponible, descripcion }]` |
+| `rf_habitaciones` | `[{ id, anfitrionId, titulo, distrito, precio, minutos, campus, servicios: [], imagen, disponible, descripcion, anfitrionVive, reglas }]` |
 | `rf_visitas` | `[{ id, habitacionId, estudianteId, fecha: "AAAA-MM-DD", hora: "HH:MM", mensaje, estado }]` |
 | `rf_favoritos` | `[{ usuarioId, habitacionId }]` |
 | `rf_idioma` | `"es_419"` o `"en_US"` |
@@ -83,8 +83,24 @@ iniciales están en `js/datos.js`. Las ramas del Sprint 2 solo encajan si todas 
 - `preferencias`: `{ descanso, visitas, limpieza, ruido, mascotas }` con estos valores:
   `descanso` `antes-23 | 23-01 | despues-01` · `visitas` `nunca | ocasionales | frecuentes` ·
   `limpieza` `diaria | 2-semana | semanal` · `ruido` `bajo | moderado | indiferente` ·
-  `mascotas` `tiene | acepta | sin`. Los anfitriones tienen `preferencias: null`.
+  `mascotas` `tiene | acepta | sin`. En un anfitrión, `preferencias` es **lo que espera de su roomie**
+  (o `null` si aún no lo llena).
 - Los **interesados** de una habitación no se guardan aparte: son los estudiantes que tienen una visita en ella.
+- **Reglas de convivencia** de una habitación. Tienen la misma forma y los mismos valores que `preferencias`:
+
+  | `anfitrionVive` | Caso | De dónde salen las reglas |
+  |---|---|---|
+  | `true` | Busca roomie: comparte la casa | `preferencias` del anfitrión. Son las de la **persona**: iguales en todas sus publicaciones, y `reglas` va `null` |
+  | `false` | Solo alquila: puede tener varias habitaciones en distintos lugares | `reglas` de **esa habitación**: cada una puede ser distinta |
+
+  Todas las pantallas las leen con la misma regla, sin tablas fijas por `id`:
+
+  ```js
+  const reglasDe = (habitacion, anfitrion) =>
+    habitacion.anfitrionVive ? anfitrion?.preferencias ?? null : habitacion.reglas ?? null;
+  ```
+
+  Si el resultado es `null`, la compatibilidad no se calcula y se muestra "Sin reglas para comparar".
 - `imagen` es solo el nombre del archivo en `img/`; cada página le antepone su ruta relativa.
 - Los `id` nuevos se generan con `Date.now()`.
 - La habitación que abre el detalle o la solicitud va en la URL: `detalle-habitacion.html?id=3`.

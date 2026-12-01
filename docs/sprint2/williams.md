@@ -2,6 +2,24 @@
 
 Lee primero [README.md](README.md) y [SPEC.md](../../SPEC.md). Puedes ajustar este archivo a tu manera.
 
+## Estado al 1 de diciembre
+
+Este archivo es el encargo inicial. El detalle de lo hecho, con decisiones y pruebas, está en
+[avance/williams.md](avance/williams.md).
+
+| Parte | Estado |
+|---|---|
+| `chat.js` y asistente (`agent.js`): 7 herramientas, voz, foto, entrevista y recorte del historial | ✅ Hecho y probado con la API real |
+| 15 Panel | ✅ Hecho |
+| 16 Publicación | ✅ Hecho (valida con `validacion.js` de Santiago) |
+| 17 Interesados con "Resumir con IA" | ✅ Hecho |
+| 18 Solicitudes | ✅ Hecho |
+| 19 Reportes | ✅ Hecho |
+| `auth.js` en las 5 pantallas | ✅ Enlazado; funciona cuando el PR #7 de Santiago esté en `develop` |
+| Micrófono y voz con un navegador real (Edge o Chrome, y celular por https) | ⚠️ Falta probar |
+| Número de cada historia de usuario en el Product Backlog | ⚠️ Falta confirmar |
+| Validación con usuarios (guion listo en `informe/williams/validacion-guion.md`) | ⚠️ Faltan las entrevistas |
+
 ## Código
 
 **Tuyo:** `pages/anfitrion/*` (15 a 19), `css/anfitrion.css`, `css/asistente.css`, `js/anfitrion.js`,
@@ -20,10 +38,10 @@ OpenAI a Claude.
 | Pieza | Qué hace |
 |---|---|
 | `netlify/functions/chat.js` | Proxy a `https://api.anthropic.com/v1/messages` con `x-api-key` desde `process.env.ANTHROPIC_API_KEY`. **Fija en el servidor** el modelo (`claude-haiku-5-5`) y `max_tokens`, y devuelve el estado de error tal cual |
-| `js/agent.js`: herramientas | `buscar_habitaciones`, `solicitar_visita`, `ver_mis_solicitudes`, `resumir_interesados` y `ver_reportes`. Cada una lee y escribe `localStorage` con el contrato del SPEC y **valida en el código** la sesión, el rol y el formato de fecha. Si algo falla, devuelve `{ error }` en vez de lanzar |
+| `js/agent.js`: herramientas | `buscar_habitaciones`, `solicitar_visita`, `ver_mis_solicitudes`, `resumir_interesados`, `ver_reportes`, `crear_publicacion` y `guardar_preferencias`. Cada una lee y escribe `localStorage` con el contrato del SPEC y **valida en el código** la sesión, el rol y el formato de fecha. Si algo falla, devuelve `{ error }` en vez de lanzar |
 | `js/agent.js`: bucle | Envía la conversación; mientras `stop_reason === "tool_use"`, ejecuta las herramientas y devuelve **un solo** mensaje `user` con todos los `tool_result`. Al final muestra los bloques `text` |
 | `js/agent.js`: errores (API REST) | `response.ok`, `try/catch`, mensaje visible "No pude conectar con el asistente…" y la app sigue funcionando sin él |
-| Voz | Micrófono con `webkitSpeechRecognition` (`es-PE`) y respuesta con `speechSynthesis`, buscando la voz Camila, luego cualquier `es-PE` y luego cualquier español |
+| Voz | Micrófono con `webkitSpeechRecognition` (`es-PE`) y respuesta con `speechSynthesis`, con una voz `es-PE` (Camila en Edge), si no una latinoamericana (`es-US`, la de Google en Chrome y Android) y si no cualquier español |
 | Chat | Se monta en `<div id="asistente">` (Jeremy lo deja en 07, 08 y 11). Lista de mensajes con `aria-live="polite"`, `textContent` para el texto del modelo, indicador de "escribiendo" |
 
 **Prueba local:** `npx netlify dev`. Con Live Server el sitio abre, pero el chat no funciona.
