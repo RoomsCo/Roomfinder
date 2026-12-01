@@ -1,57 +1,65 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-419">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verificar correo universitario | RoomFinder</title>
-    <link rel="stylesheet" href="../../css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifica tu condición de estudiante | RoomFinder</title>
+<link rel="stylesheet" href="../../css/styles.css">
 </head>
-<body class="auth auth--verificar-correo">
-    <header class="auth-header">
-        <a class="auth-brand" href="../../index.html">
-            <span class="auth-brand__mark"><img src="../../img/auth/map-pin-house.svg" alt="" width="18" height="18"></span>
-            <span class="auth-brand__name">RoomFinder</span>
-        </a>
-        <span class="auth-lang" aria-label="Idiomas del prototipo: español e inglés">
-            <img src="../../img/auth/globe.svg" alt="" width="14" height="14">
-            <span>ES | EN</span>
-        </span>
-    </header>
-
-    <main class="auth-main" id="verificar-correo">
-        <section class="auth-card" aria-labelledby="verificar-correo-titulo">
-            <span class="auth-card__badge">
-                <img src="../../img/auth/shield-check.svg" alt="" width="24" height="24">
-            </span>
-            <h1 class="auth-card__title" id="verificar-correo-titulo">Verifica tu condición de estudiante</h1>
-            <p class="auth-card__text">Solo para estudiantes · enviamos un código de 6 dígitos a maria.lopez@upc.edu.pe</p>
-            <!-- TB3: navegación por enlaces; este formulario no envía datos. -->
-            <form class="auth-form" method="dialog">
-                <fieldset class="otp" aria-describedby="codigo-ayuda codigo-error">
-                    <legend class="otp__legend">Código de verificación</legend>
-                    <label class="otp__label" for="d1">Dígito 1</label>
-                    <input class="otp__digit" id="d1" name="d1" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" value="4" required>
-                    <label class="otp__label" for="d2">Dígito 2</label>
-                    <input class="otp__digit" id="d2" name="d2" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" value="8" required>
-                    <label class="otp__label" for="d3">Dígito 3</label>
-                    <input class="otp__digit" id="d3" name="d3" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" value="1" required>
-                    <label class="otp__label" for="d4">Dígito 4</label>
-                    <input class="otp__digit" id="d4" name="d4" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required>
-                    <label class="otp__label" for="d5">Dígito 5</label>
-                    <input class="otp__digit" id="d5" name="d5" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required>
-                    <label class="otp__label" for="d6">Dígito 6</label>
-                    <input class="otp__digit" id="d6" name="d6" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required>
-                </fieldset>
-                <p class="auth-field__error otp__error" id="codigo-error">Ingresa los 6 dígitos del código.</p>
-                <aside class="auth-notice auth-verification__notice" id="codigo-ayuda">
-                    <img src="../../img/auth/info.svg" alt="" width="16" height="16">
-                    El código vence en 10 minutos. Revisa también tu carpeta de spam.
-                </aside>
-                <a class="auth-button" href="../estudiante/explorar.html">Verificar</a>
-            </form>
-            <footer class="auth-card__footer">¿No te llegó? <strong>Reenviar en 0:45</strong></footer>
-            <a class="auth-link auth-link--left" href="crear-cuenta.html">Cambiar correo</a>
-        </section>
-    </main>
+    <body class="auth rf-access" data-auth-page="verify">
+<a class="rf-skip" href="#contenido" data-i18n="acceso.skip">Ir al contenido</a><header class="rf-header"><a class="rf-brand" href="../../index.html"><span class="rf-brand-mark"><img src="../../img/auth/map-pin-house.svg" width="24" height="24" alt=""></span>RoomFinder</a>
+    <label class="rf-language"><span data-i18n="acceso.language">Idioma</span><select id="rf-language" aria-label="Idioma" data-i18n-aria="acceso.language"><option value="es_419">Español</option>
+<option value="en_US">English</option></select></label></header>
+    <main class="rf-access-layout" id="contenido"><aside class="rf-intro"><p data-i18n="acceso.eyebrow" class="rf-eyebrow">TU SIGUIENTE ETAPA</p>
+    <h2 data-i18n="acceso.intro">Un espacio para vivir. Un lugar para conectar.</h2>
+    <p data-i18n="acceso.introText">Encuentra una habitación cerca de tu campus y empieza con lo que importa: sentirte en casa.</p>
+    <img src="../../img/habitacion-luminosa.jpg" alt="Habitación luminosa con escritorio" data-i18n-alt="acceso.roomAlt" width="640" height="400">
+    <p data-i18n="acceso.introFoot" class="rf-intro-note">Tu cuenta conecta la búsqueda, las visitas y tus preferencias.</p></aside><section class="rf-card" aria-labelledby="page-title"><ol class="rf-steps" aria-label="Registro" data-i18n-aria="acceso.signup">
+<li>
+<span class="rf-step-number">1</span><span data-i18n="acceso.step1">Cuenta</span>
+</li>
+<li>
+<span class="rf-step-number">2</span><span data-i18n="acceso.step2">Tu rol</span>
+</li>
+<li aria-current="step">
+<span class="rf-step-number">3</span><span data-i18n="acceso.step3">Verificación</span>
+</li>
+</ol>
+    <h1 data-i18n="acceso.verifyTitle" id="page-title">Verifica tu condición de estudiante</h1>
+<p data-i18n="acceso.verifySub" class="rf-subtitle">Completa el último paso para empezar a explorar.</p>
+<p id="verification-email" class="rf-hint"></p>
+<p data-i18n="acceso.codeDemo" class="rf-notice">Código de verificación: 123456. Vence en 10 minutos.</p>
+<form id="verify-form" class="rf-form" novalidate>
+<fieldset class="rf-otp">
+<legend data-i18n="acceso.code">Código de 6 dígitos</legend>
+<div class="rf-otp-inputs">
+<div>
+<label class="rf-sr-only" for="codigo-1" data-i18n="acceso.digit1">Dígito 1</label><input id="codigo-1" name="codigo-1" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]" maxlength="1" required aria-describedby="codigo-error">
+</div>
+<div>
+<label class="rf-sr-only" for="codigo-2" data-i18n="acceso.digit2">Dígito 2</label><input id="codigo-2" name="codigo-2" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]" maxlength="1" required aria-describedby="codigo-error">
+</div>
+<div>
+<label class="rf-sr-only" for="codigo-3" data-i18n="acceso.digit3">Dígito 3</label><input id="codigo-3" name="codigo-3" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]" maxlength="1" required aria-describedby="codigo-error">
+</div>
+<div>
+<label class="rf-sr-only" for="codigo-4" data-i18n="acceso.digit4">Dígito 4</label><input id="codigo-4" name="codigo-4" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]" maxlength="1" required aria-describedby="codigo-error">
+</div>
+<div>
+<label class="rf-sr-only" for="codigo-5" data-i18n="acceso.digit5">Dígito 5</label><input id="codigo-5" name="codigo-5" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]" maxlength="1" required aria-describedby="codigo-error">
+</div>
+<div>
+<label class="rf-sr-only" for="codigo-6" data-i18n="acceso.digit6">Dígito 6</label><input id="codigo-6" name="codigo-6" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]" maxlength="1" required aria-describedby="codigo-error">
+</div>
+</div>
+</fieldset>
+<p id="codigo-error" class="rf-field-error" data-validation-error hidden></p>
+<div class="rf-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<button data-i18n="acceso.verify" class="rf-button" type="submit">Verificar y explorar</button>
+</form>
+<button type="button" class="rf-link" id="resend-code"><span data-i18n="acceso.resend">Renovar código</span></button><p id="resend-status" class="rf-hint"></p>
+<button type="button" class="rf-link" id="change-email" data-i18n="acceso.changeEmail">Cambiar correo universitario</button></section></main>
+    <footer class="rf-footer"><a data-i18n="acceso.terms" class="rf-link" href="../../terminos.html">Términos de servicio</a><span>RoomFinder · 2026</span></footer>
+    <script defer src="../../js/localstorage.js"></script><script defer src="../../js/datos.js"></script><script defer src="../../js/i18n.js"></script><script defer src="../../js/validacion.js"></script><script defer src="../../js/auth.js"></script>
 </body>
 </html>

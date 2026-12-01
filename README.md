@@ -10,7 +10,7 @@ Sitio web responsivo de RoomCo donde estudiantes universitarios encuentran habit
 - Netlify (despliegue)
 
 ## Cómo trabajar
-Lee [SPEC.md](SPEC.md). Cada integrante trabaja en su rama `feature/s2-…` creada desde `develop`, y vuelve a `develop` con un Pull Request revisado por un compañero. El reparto del Sprint 2 está en [docs/sprint2/](docs/sprint2/README.md).
+Lee [SPEC.md](SPEC.md): estructura, contrato de datos y reglas del código. Cada cambio se hace en una rama `feature/…` creada desde `develop` y vuelve a `develop` con un Pull Request revisado.
 
 ## Probar en local
 El asistente necesita la función de Netlify, así que no basta con abrir el HTML:

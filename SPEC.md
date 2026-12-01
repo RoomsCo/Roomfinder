@@ -3,8 +3,7 @@
 Sitio web responsivo donde estudiantes universitarios encuentran habitaciones cerca de su campus y anfitriones las publican. Startup RoomCo.
 
 > Sprint 2 (TB4): las 18 pantallas del Sprint 1 ganan comportamiento con JavaScript, consumen una API REST
-> y usan un modelo de IA generativa (Claude) en el asistente. El reparto por integrante está en
-> [docs/sprint2/](docs/sprint2/README.md).
+> y usan un modelo de IA generativa en el asistente.
 
 ## Datos
 - Figma: https://www.figma.com/design/xjYFuz0dnfAjgzTHst7P5y/RoomFinder_PRINCIPAL
@@ -50,19 +49,6 @@ Sitio web responsivo donde estudiantes universitarios encuentran habitaciones ce
     │                           # 11 solicitar-visita · 12 confirmacion-solicitud · 13 mis-solicitudes · 14 perfil
     └── anfitrion/              # 15 panel · 16 publicacion · 17 interesados · 18 solicitudes · 19 reportes
 ```
-
-## Responsables por archivo
-
-Cada integrante edita **solo sus archivos**. Lo marcado como compartido se cambia con un PR pequeño y
-avisando al grupo, porque lo usan todos.
-
-| Archivo | Responsable |
-|---|---|
-| `index.html`, `terminos.html`, `css/landing.css`, `js/landing.js`, `js/i18n.js`, `netlify.toml` | Carlos |
-| `pages/auth/*`, `pages/estudiante/perfil.html`, `css/acceso.css`, `css/perfil.css`, `js/validacion.js`, `js/auth.js`, `js/perfil.js` | Santiago |
-| `pages/estudiante/*` (07 a 13), `css/estudiante.css`, `js/habitaciones.js`, `js/visitas.js` | Jeremy |
-| `pages/anfitrion/*`, `css/anfitrion.css`, `css/asistente.css`, `js/anfitrion.js`, `js/agent.js`, `netlify/functions/chat.js` | Williams |
-| `css/base.css`, `css/app.css`, `css/styles.css`, `js/localstorage.js`, `js/datos.js`, `SPEC.md` | **Compartido** |
 
 ## Contrato de datos (localStorage)
 
@@ -144,13 +130,12 @@ Antes de crear una función, búscala en `js/`.
   en el JS del área. Atributos: `data-i18n-aria` y `data-i18n-placeholder`.
 - **a11y:** `aria-label` en botones de solo ícono, `aria-live="polite"` en mensajes que aparecen solos,
   `aria-current="page"` en el menú y foco visible.
-- **CSS:** cada área escribe solo en su archivo y usa solo `var(--…)` de `base.css`. Nada de colores,
+- **CSS:** cada área escribe en su propio archivo y usa solo `var(--…)` de `base.css`. Nada de colores,
   fuentes, tamaños ni radios sueltos. Sin estilos inline ni `!important`. Mobile first con
   `@media (min-width: 768px)`.
 - **HTML:** semántico, un solo `<h1>` por página, `alt` en imágenes y `<label>` en cada campo.
 - **Rutas:** relativas. `index.html` usa `css/`, `js/` e `img/`; las páginas de `pages/<grupo>/` usan `../../`.
 - **Footer:** la landing y cada pantalla de la app enlazan `terminos.html`.
-- **Git:** una rama `feature/s2-…` por integrante desde `develop`, PR a `develop` revisado por otro integrante.
-  Commits en Conventional Commits (`feat(anfitrion): …`), hechos por el integrante con su propia cuenta,
-  sin `Co-Authored-By`.
+- **Git:** una rama `feature/…` por cambio desde `develop` y PR a `develop` revisado antes de fusionar.
+  Commits en Conventional Commits (`feat(anfitrion): …`).
 - Si dudas, pregunta. No inventes pantallas.
