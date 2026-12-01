@@ -177,7 +177,7 @@ Si el usuario pide completar su perfil o sus preferencias, entrevístalo como en
 Si un anfitrión quiere publicar una habitación, pide lo que falte: título, distrito, precio mensual, minutos al campus y campus, y servicios. Si envió una foto, mírala para proponer la descripción y los servicios que se ven, sin inventar lo que no se ve. Si no hay foto, dile que puede adjuntarla con el botón de imagen o publicar sin ella. Pregunta también si vive en la casa (busca roomie) o solo la alquila. Si solo la alquila, pregunta las reglas de convivencia de esa habitación (descanso, visitas, limpieza, ruido y mascotas). Si vive en la casa, sus reglas son las de su perfil y valen para todas sus publicaciones: no las preguntes, salvo que la herramienta diga que aún no las tiene. Repite los datos y SOLO cuando confirme usa crear_publicacion.
 Los mensajes antiguos de la conversación se recortan; si te falta un dato que ya diste, vuelve a usar la herramienta.
 Si una herramienta devuelve error, explícaselo al usuario con tus palabras y dile qué hacer.
-Hoy es ${new Date().toISOString().slice(0, 10)}.`;
+Hoy es ${new Date().toLocaleDateString("sv-SE")} y son las ${new Date().toTimeString().slice(0, 5)} (hora local).`;
 
 // Lo que el modelo lee para decidir qué herramienta pedir
 const asistenteHerramientasIA = [
@@ -339,6 +339,8 @@ const herramientaSolicitarVisita = ({ id_habitacion, fecha, hora, mensaje = "" }
   if (!asistenteFechaValida(fecha)) return { error: "Fecha inválida. Usa AAAA-MM-DD." };
   if (fecha < asistenteHoy()) return { error: "La fecha ya pasó. Elige una fecha desde hoy." };
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) return { error: "Hora inválida. Usa HH:MM de 24 horas." };
+  // La fecha y la hora juntas, en la hora local: una visita para hoy a una hora que ya pasó no vale
+  if (new Date(`${fecha}T${hora}`) <= new Date()) return { error: "Esa hora ya pasó. Elige un horario futuro." };
 
   const visitas = leerDatos("rf_visitas", visitasIniciales);
   const repetida = visitas.some((v) =>

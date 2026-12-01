@@ -101,7 +101,13 @@ iniciales están en `js/datos.js`. Las ramas del Sprint 2 solo encajan si todas 
   ```
 
   Si el resultado es `null`, la compatibilidad no se calcula y se muestra "Sin reglas para comparar".
-- `imagen` es solo el nombre del archivo en `img/`; cada página le antepone su ruta relativa.
+- `imagen` puede ser de dos formas: el **nombre de un archivo** en `img/` (los datos iniciales) o una **data URL**
+  (`"data:image/jpeg;base64,…"`) cuando la foto se subió desde la 16 o desde el asistente. Toda pantalla que pinte
+  una habitación usa la misma regla:
+
+  ```js
+  const rutaFoto = (imagen) => (imagen?.startsWith("data:") ? imagen : `../../img/${imagen}`);
+  ```
 - Los `id` nuevos se generan con `Date.now()`.
 - La habitación que abre el detalle o la solicitud va en la URL: `detalle-habitacion.html?id=3`.
 - Usuarios de prueba: `maria.lopez@upc.edu.pe` (estudiante) y `andrea.rios@gmail.com` (anfitriona), contraseña `12345678`.
