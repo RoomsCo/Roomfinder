@@ -10,7 +10,7 @@ Capturas en `docs/sprint2/capturas/jeremy/` (`<pantalla>-antes-<ancho>.png` y `<
 | 2 | Coincidencia con el mundo real | Sí | Precios en soles por mes, distritos de Lima, "min al campus", fechas en español ("Sábado, 5 de diciembre") y estados "Pendiente de confirmación" y "Confirmada" |
 | 3 | Control y libertad del usuario | Sí | Quitar favoritos, "Limpiar filtros", reprogramar y cancelar visitas; cancelar pide confirmación en dos pasos dentro de la tarjeta |
 | 4 | Consistencia y estándares | **No** (corregido) | Ver corrección 2 |
-| 5 | Prevención de errores | Sí | Horarios como chips, fecha pasada rechazada, solicitud duplicada bloqueada, máximo 3 habitaciones al comparar y botones de cambiar ocultos cuando faltan menos de 3 horas |
+| 5 | Prevención de errores | Sí | Horarios como chips, fecha pasada rechazada, una sola visita pendiente o confirmada por habitación, máximo 3 habitaciones al comparar y botones de cambiar ocultos cuando faltan menos de 3 horas |
 | 6 | Reconocer antes que recordar | Sí | Comparación lado a lado, resumen de la habitación en la solicitud y pestañas con el conteo de cada grupo |
 | 7 | Flexibilidad y eficiencia | Sí | Chips de filtro rápido, búsqueda mientras se escribe, corazón en la tarjeta y comparar desde Favoritos |
 | 8 | Diseño estético y minimalista | **No** (corregido) | Ver corrección 3 |
@@ -48,6 +48,6 @@ Capturas en `docs/sprint2/capturas/jeremy/` (`<pantalla>-antes-<ancho>.png` y `<
 
 ## Cosas a tener en cuenta
 
-- El detalle antes mostraba una galería de dos fotos y "Compatibilidad 86 %". Ahora muestra una foto, porque el contrato de datos solo guarda `imagen`, y la compatibilidad se calcula con las preferencias de la usuaria (100 % en la captura).
+- El detalle antes mostraba una galería de dos fotos y "Compatibilidad 86 %". Ahora muestra una foto, porque el contrato de datos solo guarda `imagen`, y la compatibilidad se calcula con `reglasDe` (reglas de la habitación o preferencias del anfitrión, según el SPEC).
 - En la captura de Comparar las filas "Baño" ya no están: ese dato no existe en el contrato.
 - Los textos de las correcciones salen de lo que hace el código. Antes de entregar, conviene que Jeremy abra cada par de capturas y confirme que la diferencia se ve.

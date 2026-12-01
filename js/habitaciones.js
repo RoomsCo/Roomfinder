@@ -23,6 +23,7 @@ agregarTextos({
     "detalle.guardar": "Guardar en favoritos", "detalle.guardada": "Guardada en favoritos",
     "detalle.solicitar": "Solicitar visita",
     "detalle.compat": "Compatibilidad {n}%",
+    "compat.sin": "Sin reglas para comparar",
     "detalle.recordatorio": "Recuerda confirmar las reglas de convivencia durante la visita.",
     "detalle.error.titulo": "No encontramos esa habitación",
     "detalle.error.texto": "Puede que ya no esté publicada. Vuelve a explorar para ver las disponibles.",
@@ -67,6 +68,7 @@ agregarTextos({
     "detalle.guardar": "Save to favorites", "detalle.guardada": "Saved to favorites",
     "detalle.solicitar": "Request a visit",
     "detalle.compat": "{n}% match",
+    "compat.sin": "No rules to compare",
     "detalle.recordatorio": "Remember to confirm the house rules during the visit.",
     "detalle.error.titulo": "We couldn't find that room",
     "detalle.error.texto": "It may no longer be listed. Go back to explore the available ones.",
@@ -113,6 +115,8 @@ const crearIcono = (nombre, tamano = 14) => {
 const conNumero = (clave, n) => t(clave).replace("{n}", n);
 const formatearPrecio = (precio) => `S/ ${precio.toLocaleString("en-US")}`;
 const pedirElemento = (id) => document.getElementById(id);
+// La imagen es el nombre de un archivo en img/ o una data URL (foto subida desde la 16 o desde el asistente).
+const rutaFoto = (imagen) => (imagen?.startsWith("data:") ? imagen : `../../img/${imagen}`);
 
 // ----- Sesión y usuario -----
 // Mientras auth.js (Santiago) no cree la sesión, se usa a María (id 1) para que todo se pueda probar.
@@ -146,13 +150,12 @@ const alternarFavorito = (habitacionId) => {
 const todasLasHabitaciones = () => leerDatos("rf_habitaciones", habitacionesIniciales);
 const buscarHabitacion = (id) => todasLasHabitaciones().find((h) => h.id === Number(id));
 
-// ----- Reglas de convivencia y compatibilidad (US11) -----
-// El contrato no guarda reglas por habitación: se definen aquí con la misma forma que las preferencias.
-const REGLAS_HABITACION = {
-  1: { descanso: "antes-23", visitas: "ocasionales", limpieza: "semanal", ruido: "bajo", mascotas: "sin" },
-  2: { descanso: "23-01", visitas: "ocasionales", limpieza: "semanal", ruido: "moderado", mascotas: "acepta" },
-  3: { descanso: "antes-23", visitas: "nunca", limpieza: "semanal", ruido: "bajo", mascotas: "acepta" },
-  4: { descanso: "23-01", visitas: "ocasionales", limpieza: "semanal", ruido: "moderado", mascotas: "acepta" },
+// ----- Reglas de convivencia y compatibilidad (US05 y US07) -----
+// Reglas según el SPEC: si el anfitrión vive en la casa, son las preferencias de su perfil;
+// si solo alquila, las de la habitación (rf_habitaciones trae anfitrionVive y reglas).
+const reglasDe = (habitacion) => {
+  const anfitrion = leerDatos("rf_usuarios", usuariosIniciales).find((u) => u.id === habitacion.anfitrionId);
+  return habitacion.anfitrionVive ? anfitrion?.preferencias ?? null : habitacion.reglas ?? null;
 };
 
 const ETIQUETAS_REGLA = {
@@ -183,7 +186,7 @@ const calcularCompatibilidad = (preferencias, reglas) => {
 };
 
 const compatibilidadDe = (habitacion) =>
-  calcularCompatibilidad(usuarioActual().preferencias, REGLAS_HABITACION[habitacion.id]);
+  calcularCompatibilidad(usuarioActual().preferencias, reglasDe(habitacion));
 
 // ----- Tarjeta de una habitación (07 y 09) -----
 const crearBotonFavorito = (habitacion, alCambiar) => {
@@ -214,7 +217,7 @@ const crearTarjeta = (habitacion, alCambiarFavorito) => {
   const enlaceFoto = crearElemento("a", "room-card__media");
   enlaceFoto.href = urlDetalle;
   const foto = crearElemento("img", "room-card__photo");
-  foto.src = `../../img/${habitacion.imagen}`;
+  foto.src = rutaFoto(habitacion.imagen);
   foto.alt = habitacion.titulo;
   foto.width = 392;
   foto.height = 150;
@@ -279,8 +282,10 @@ const pintarExplorar = () => {
   lista.replaceChildren(...visibles.map((habitacion) => crearTarjeta(habitacion)));
   lista.hidden = visibles.length === 0;
   pedirElemento("estado-vacio").hidden = visibles.length > 0;
-  const clave = visibles.length === 1 ? "explorar.contador.uno" : "explorar.contador.otros";
-  pedirElemento("contador-habitaciones").textContent = conNumero(clave, visibles.length);
+  // El contador solo cuenta las disponibles: una no disponible se muestra, pero no se ofrece
+  const disponibles = visibles.filter((habitacion) => habitacion.disponible).length;
+  const clave = disponibles === 1 ? "explorar.contador.uno" : "explorar.contador.otros";
+  pedirElemento("contador-habitaciones").textContent = conNumero(clave, disponibles);
 };
 
 const limpiarFiltros = () => {
@@ -312,7 +317,7 @@ const pintarDetalle = () => {
 
   document.title = `${habitacion.titulo} | RoomFinder`;
   const foto = pedirElemento("detalle-foto");
-  foto.src = `../../img/${habitacion.imagen}`;
+  foto.src = rutaFoto(habitacion.imagen);
   foto.alt = habitacion.titulo;
   pedirElemento("detalle-precio").textContent = `${formatearPrecio(habitacion.precio)}${t("tarjeta.mes")}`;
   pedirElemento("detalle-disponible").replaceChildren(
@@ -325,7 +330,7 @@ const pintarDetalle = () => {
   pedirElemento("detalle-descripcion").textContent =
     habitacion.descripcion || `Incluye ${habitacion.servicios.join(", ")}.`;
 
-  const reglas = REGLAS_HABITACION[habitacion.id];
+  const reglas = reglasDe(habitacion);
   pedirElemento("detalle-reglas-bloque").hidden = !reglas;
   if (reglas) {
     pedirElemento("detalle-reglas").textContent = Object.keys(reglas)
@@ -338,8 +343,9 @@ const pintarDetalle = () => {
   pedirElemento("anfitrion-nombre").textContent = `${nombreAnfitrion} · ${anfitrion && anfitrion.verificado ? "verificado" : "sin verificar"}`;
 
   const compatibilidad = compatibilidadDe(habitacion);
-  pedirElemento("detalle-compat").hidden = compatibilidad === null;
-  if (compatibilidad !== null) pedirElemento("detalle-compat").textContent = conNumero("detalle.compat", compatibilidad);
+  // Si no hay reglas contra qué comparar, se dice en vez de ocultar el dato (SPEC)
+  pedirElemento("detalle-compat").textContent =
+    compatibilidad === null ? t("compat.sin") : conNumero("detalle.compat", compatibilidad);
 
   pedirElemento("boton-solicitar").href = `solicitar-visita.html?id=${habitacion.id}`;
 
@@ -438,7 +444,7 @@ const crearEncabezadoHabitacion = (habitacion) => {
   const celda = crearElemento("th", "compare__room");
   celda.scope = "col";
   const foto = crearElemento("img", "compare__photo");
-  foto.src = `../../img/${habitacion.imagen}`;
+  foto.src = rutaFoto(habitacion.imagen);
   foto.alt = habitacion.titulo;
   foto.width = 486;
   foto.height = 96;
@@ -485,11 +491,11 @@ const pintarComparar = () => {
     crearFilaComparar("comparar.distrito", habitaciones.map((h) => h.distrito)),
     crearFilaComparar("comparar.servicios", habitaciones.map((h) => h.servicios.join(", "))),
     crearFilaComparar("comparar.visitas", habitaciones.map((h) => {
-      const reglas = REGLAS_HABITACION[h.id];
+      const reglas = reglasDe(h);
       return reglas ? ETIQUETAS_REGLA.visitas[reglas.visitas] : "—";
     })),
     crearFilaComparar("comparar.disponible", habitaciones.map((h) => t(h.disponible ? "comparar.ahora" : "comparar.noDisponible"))),
-    crearFilaComparar("comparar.compat", compatibilidades.map((c) => (c === null ? "—" : `${c} %`)))
+    crearFilaComparar("comparar.compat", compatibilidades.map((c) => (c === null ? t("compat.sin") : `${c} %`)))
   );
 
   const filaBotones = crearElemento("tr", "");

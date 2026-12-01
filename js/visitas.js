@@ -18,7 +18,7 @@ agregarTextos({
     "visita.error.fecha.pasada": "La fecha no puede ser anterior a hoy.",
     "visita.error.hora.vacia": "Elige un horario.",
     "visita.error.hora.pasada": "Ese horario ya pasó. Elige uno posterior.",
-    "visita.error.duplicada": "Ya tienes una solicitud para esa habitación en ese horario.",
+    "visita.error.duplicada": "Ya tienes una visita pendiente o confirmada en esta habitación.",
     "visita.error.nodisponible": "Esta habitación ya no está disponible.",
     "visita.error.habitacion.titulo": "No encontramos esa habitación",
     "visita.error.habitacion.texto": "Elige una habitación para solicitar la visita.",
@@ -42,6 +42,7 @@ agregarTextos({
     "estado.Pendiente": "Pendiente de confirmación", "estado.Confirmada": "Confirmada",
     "estado.Rechazada": "Rechazada", "estado.Cancelada": "Cancelada",
     "solicitudes.anfitrion": "{nombre} · anfitrión verificado",
+    "solicitudes.anfitrionSin": "{nombre} · anfitrión sin verificar",
     "solicitudes.cancelar": "Cancelar visita", "solicitudes.reprogramar": "Reprogramar",
     "solicitudes.seguro": "¿Cancelar esta visita?", "solicitudes.si": "Sí, cancelar", "solicitudes.no": "No",
     "solicitudes.tarde": "Ya no se puede cambiar: faltan menos de 3 horas.",
@@ -67,7 +68,7 @@ agregarTextos({
     "visita.error.fecha.pasada": "The date cannot be earlier than today.",
     "visita.error.hora.vacia": "Pick a time.",
     "visita.error.hora.pasada": "That time has already passed. Pick a later one.",
-    "visita.error.duplicada": "You already have a request for this room at that time.",
+    "visita.error.duplicada": "You already have a pending or confirmed visit for this room.",
     "visita.error.nodisponible": "This room is no longer available.",
     "visita.error.habitacion.titulo": "We couldn't find that room",
     "visita.error.habitacion.texto": "Pick a room to request the visit.",
@@ -91,6 +92,7 @@ agregarTextos({
     "estado.Pendiente": "Pending confirmation", "estado.Confirmada": "Confirmed",
     "estado.Rechazada": "Declined", "estado.Cancelada": "Cancelled",
     "solicitudes.anfitrion": "{nombre} · verified host",
+    "solicitudes.anfitrionSin": "{nombre} · unverified host",
     "solicitudes.cancelar": "Cancel visit", "solicitudes.reprogramar": "Reschedule",
     "solicitudes.seguro": "Cancel this visit?", "solicitudes.si": "Yes, cancel", "solicitudes.no": "No",
     "solicitudes.tarde": "It can't be changed anymore: less than 3 hours left.",
@@ -124,11 +126,13 @@ const textoCon = (clave, valores) =>
   Object.entries(valores).reduce((texto, [nombre, valor]) => texto.replace(`{${nombre}}`, valor), t(clave));
 
 const porId = (id) => document.getElementById(id);
+// La imagen es el nombre de un archivo en img/ o una data URL (foto subida desde la 16 o desde el asistente).
+const rutaFotoVisita = (imagen) => (imagen?.startsWith("data:") ? imagen : `../../img/${imagen}`);
 const HORAS_DISPONIBLES = ["10:00", "11:30", "16:00", "18:00"];
 const HORAS_MINIMAS_PARA_CAMBIAR = 3;
 
 // ----- Datos -----
-// Mientras auth.js (Santiago) no cree la sesión, se usa a María (id 1) para que todo se pueda probar.
+// La sesión la crea auth.js (que también redirige si no hay sesión o el rol no es estudiante). María (id 1) solo es un respaldo.
 const estudianteActual = () => {
   const sesion = leerDatos("rf_sesion_actual", null);
   const usuarios = leerDatos("rf_usuarios", usuariosIniciales);
@@ -137,6 +141,7 @@ const estudianteActual = () => {
 
 const leerVisitas = () => leerDatos("rf_visitas", visitasIniciales);
 const leerHabitacion = (id) => leerDatos("rf_habitaciones", habitacionesIniciales).find((h) => h.id === Number(id));
+const leerAnfitrion = (habitacion) => leerDatos("rf_usuarios", usuariosIniciales).find((u) => u.id === habitacion.anfitrionId);
 const nombreAnfitrion = (habitacion) => {
   const anfitrion = leerDatos("rf_usuarios", usuariosIniciales).find((u) => u.id === habitacion.anfitrionId);
   return anfitrion ? anfitrion.nombre.split(" ")[0] : "El anfitrión";
@@ -265,9 +270,10 @@ const iniciarSolicitarVisita = () => {
     const aviso = porId("error-formulario");
     const fecha = campoFecha.value;
     const hora = formulario.elements.hora.value;
+    // Misma regla que el asistente: una sola visita pendiente o confirmada por habitación
     const repetida = leerVisitas().some(
       (v) => v.habitacionId === habitacion.id && v.estudianteId === estudianteActual().id &&
-             v.fecha === fecha && v.hora === hora && ["Pendiente", "Confirmada"].includes(v.estado)
+             ["Pendiente", "Confirmada"].includes(v.estado)
     );
     const clave = !habitacion.disponible ? "visita.error.nodisponible" : repetida ? "visita.error.duplicada" : "";
     aviso.textContent = clave ? t(clave) : "";
@@ -372,7 +378,7 @@ const crearTarjetaVisita = (visita) => {
   const tarjeta = crearNodo("article", idReprogramando === visita.id ? "visit-card visit-card--selected" : "visit-card");
 
   const foto = crearNodo("img", "visit-card__photo");
-  foto.src = `../../img/${habitacion.imagen}`;
+  foto.src = rutaFotoVisita(habitacion.imagen);
   foto.alt = habitacion.titulo;
   foto.width = 96;
   foto.height = 72;
@@ -384,7 +390,7 @@ const crearTarjetaVisita = (visita) => {
     crearInsigniaEstado(visita.estado),
     crearNodo("h2", "visit-card__title", habitacion.titulo),
     fecha,
-    crearNodo("p", "visit-card__host", textoCon("solicitudes.anfitrion", { nombre: nombreAnfitrion(habitacion) }))
+    crearNodo("p", "visit-card__host", textoCon(leerAnfitrion(habitacion)?.verificado ? "solicitudes.anfitrion" : "solicitudes.anfitrionSin", { nombre: nombreAnfitrion(habitacion) }))
   );
   tarjeta.append(foto, cuerpo, crearAccionesVisita(visita));
   return tarjeta;
