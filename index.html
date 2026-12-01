@@ -8,163 +8,193 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="landing">
+    <a class="skip-link" href="#contenido" data-i18n="landing.skip">Saltar al contenido</a>
+
     <header class="landing-header">
         <a class="brand" href="index.html">
             <img class="brand__mark" src="img/logo-mark.svg" alt="" width="32" height="32">
             <span class="brand__name">RoomFinder</span>
         </a>
 
-        <nav class="landing-nav" aria-label="Navegación principal">
-            <ul class="landing-nav__links">
-                <li><a class="landing-nav__link" href="#como-funciona">Cómo funciona</a></li>
-                <li><a class="landing-nav__link" href="#beneficios">Beneficios</a></li>
-                <li><a class="landing-nav__link" href="#experiencias">Experiencias</a></li>
-            </ul>
-            <a class="lang-switch" href="#" aria-label="Cambiar idioma">
-                <img src="img/icon-globe.svg" alt="" width="14" height="14">
-                <span>ES | EN</span>
-            </a>
-            <a class="button button--secondary" href="pages/auth/login.html">Iniciar sesión</a>
-            <a class="button button--primary" href="pages/auth/crear-cuenta.html">Crear cuenta</a>
-        </nav>
-
-        <a class="landing-header__menu" href="#" aria-label="Abrir menú">
+        <button class="landing-header__menu" type="button" aria-expanded="false" aria-controls="landing-nav" data-i18n-aria="landing.menuOpen" aria-label="Abrir menú">
             <img src="img/icon-menu.svg" alt="" width="20" height="20">
-        </a>
+        </button>
+
+        <nav class="landing-nav" id="landing-nav" data-i18n-aria="landing.navLabel" aria-label="Navegación principal">
+            <ul class="landing-nav__links">
+                <li><a class="landing-nav__link" href="#como-funciona" data-i18n="landing.navHow">Cómo funciona</a></li>
+                <li><a class="landing-nav__link" href="#beneficios" data-i18n="landing.navBenefits">Beneficios</a></li>
+                <li><a class="landing-nav__link" href="#experiencias" data-i18n="landing.navStories">Experiencias</a></li>
+            </ul>
+            <button class="lang-switch" type="button" data-cambiar-idioma>
+                <img src="img/icon-globe.svg" alt="" width="14" height="14">
+                <span class="lang-switch__option" data-idioma="es_419">ES</span>
+                <span class="lang-switch__divider" aria-hidden="true">|</span>
+                <span class="lang-switch__option" data-idioma="en_US">EN</span>
+            </button>
+            <a class="button button--secondary" href="pages/auth/login.html" data-i18n="landing.login">Iniciar sesión</a>
+            <a class="button button--primary" href="pages/auth/crear-cuenta.html" data-i18n="landing.signup">Crear cuenta</a>
+        </nav>
     </header>
 
-    <main>
-        <section class="hero">
+    <main id="contenido">
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero__image" src="img/hero-habitacion.jpg" data-i18n-alt="landing.heroAlt" alt="Habitación amoblada con cama, escritorio, estantes y una ventana con luz natural" width="1230" height="800">
             <div class="hero__copy">
                 <p class="badge">
                     <img src="img/icon-shield.svg" alt="" width="14" height="14">
-                    Para universitarios de Lima
+                    <span data-i18n="landing.badge">Anfitriones verificados en Lima</span>
                 </p>
-                <h1 class="hero__title">Encuentra una habitación cerca de tu campus, sin sorpresas</h1>
-                <p class="hero__text">Compara precio, tiempo al campus y reglas de convivencia antes de visitar. Todos los anfitriones están verificados.</p>
+                <h1 class="hero__title" id="hero-title" data-i18n="landing.heroTitle">Tu habitación cerca del campus, sin sorpresas</h1>
+                <p class="hero__text" data-i18n="landing.heroText">Compara precio, minutos al campus y reglas de convivencia antes de visitar.</p>
                 <div class="hero__actions">
-                    <a class="button button--primary" href="pages/auth/crear-cuenta.html">Busco habitación</a>
-                    <a class="button button--secondary" href="pages/auth/crear-cuenta.html">Publico una habitación</a>
+                    <a class="button button--primary button--large" href="pages/auth/crear-cuenta.html" data-i18n="landing.heroCta">Busco habitación</a>
+                    <a class="hero__secondary" href="pages/auth/crear-cuenta.html" data-i18n="landing.heroHost">¿Tienes una habitación? Publícala gratis</a>
                 </div>
             </div>
-            <img class="hero__image" src="img/hero-habitacion.jpg" alt="Habitación amoblada con cama, escritorio, estantes y una ventana con luz natural" width="615" height="400">
         </section>
 
-        <section class="stats" id="cifras">
-            <h2 class="stats__title">RoomFinder en cifras</h2>
+        <section class="stats" id="cifras" aria-labelledby="stats-title">
+            <h2 class="stats__title" id="stats-title" data-i18n="landing.statsTitle">RoomFinder en cifras</h2>
             <ul class="stats__list">
                 <li class="stats__item">
                     <p class="stats__number">+300</p>
-                    <p class="stats__label">habitaciones publicadas</p>
+                    <p class="stats__label" data-i18n="landing.statsRooms">habitaciones publicadas</p>
                 </li>
                 <li class="stats__item">
                     <p class="stats__number">100%</p>
-                    <p class="stats__label">anfitriones verificados</p>
+                    <p class="stats__label" data-i18n="landing.statsHosts">anfitriones verificados</p>
                 </li>
                 <li class="stats__item">
                     <p class="stats__number">4</p>
-                    <p class="stats__label">campus UPC cubiertos</p>
+                    <p class="stats__label" data-i18n="landing.statsCampus">campus UPC cubiertos</p>
                 </li>
             </ul>
         </section>
 
-        <section class="section section--white" id="como-funciona">
-            <h2 class="section__title">Cómo funciona</h2>
+        <section class="section section--surface" id="como-funciona" aria-labelledby="how-title">
+            <h2 class="section__title" id="how-title" data-i18n="landing.howTitle">Cómo funciona</h2>
             <ol class="steps">
                 <li class="card step">
                     <span class="step__number">1</span>
-                    <h3 class="card__title">Crea tu cuenta</h3>
-                    <p class="card__text">Regístrate con tu correo universitario y valida tu condición de estudiante.</p>
+                    <h3 class="card__title" data-i18n="landing.step1Title">Crea tu cuenta</h3>
+                    <p class="card__text" data-i18n="landing.step1Text">Regístrate con tu correo universitario y valida tu condición de estudiante.</p>
                 </li>
                 <li class="card step">
                     <span class="step__number">2</span>
-                    <h3 class="card__title">Busca y compara</h3>
-                    <p class="card__text">Filtra por distrito, precio y minutos al campus. Compara hasta 3 habitaciones.</p>
+                    <h3 class="card__title" data-i18n="landing.step2Title">Busca y compara</h3>
+                    <p class="card__text" data-i18n="landing.step2Text">Filtra por distrito, precio y minutos al campus. Compara hasta 3 habitaciones.</p>
                 </li>
                 <li class="card step">
                     <span class="step__number">3</span>
-                    <h3 class="card__title">Solicita una visita</h3>
-                    <p class="card__text">Elige un horario disponible y recibe la confirmación del anfitrión.</p>
+                    <h3 class="card__title" data-i18n="landing.step3Title">Solicita una visita</h3>
+                    <p class="card__text" data-i18n="landing.step3Text">Elige un horario disponible o pídesela al asistente por voz, y recibe la confirmación del anfitrión.</p>
                 </li>
             </ol>
         </section>
 
-        <section class="section" id="beneficios">
-            <h2 class="section__title">Beneficios</h2>
+        <section class="section section--soft" id="beneficios" aria-labelledby="benefits-title">
+            <h2 class="section__title" id="benefits-title" data-i18n="landing.benefitsTitle">Beneficios</h2>
             <div class="benefits">
                 <article class="card card--white benefit">
-                    <h3 class="card__title">Para estudiantes</h3>
+                    <h3 class="card__title" data-i18n="landing.forStudents">Para estudiantes</h3>
                     <ul class="benefit__list">
-                        <li class="benefit__item">Precio total claro, sin cobros ocultos</li>
-                        <li class="benefit__item">Tiempo estimado a tu campus</li>
-                        <li class="benefit__item">Reglas de convivencia antes de visitar</li>
-                        <li class="benefit__item">Guarda y compara tus favoritas</li>
+                        <li class="benefit__item" data-i18n="landing.student1">Precio total claro, sin cobros ocultos</li>
+                        <li class="benefit__item" data-i18n="landing.student2">Tiempo estimado a tu campus</li>
+                        <li class="benefit__item" data-i18n="landing.student3">Reglas de convivencia antes de visitar</li>
+                        <li class="benefit__item" data-i18n="landing.student4">Guarda y compara tus favoritas</li>
                     </ul>
                 </article>
                 <article class="card card--white benefit">
-                    <h3 class="card__title">Para anfitriones</h3>
+                    <h3 class="card__title" data-i18n="landing.forHosts">Para anfitriones</h3>
                     <ul class="benefit__list">
-                        <li class="benefit__item">Publica en minutos con ayuda de IA</li>
-                        <li class="benefit__item">Revisa el perfil de cada interesado</li>
-                        <li class="benefit__item">Gestiona solicitudes de visita</li>
-                        <li class="benefit__item">Consulta la demanda de tu zona</li>
+                        <li class="benefit__item" data-i18n="landing.host1">Publica en minutos con ayuda de IA</li>
+                        <li class="benefit__item" data-i18n="landing.host2">Revisa el perfil de cada interesado</li>
+                        <li class="benefit__item" data-i18n="landing.host3">Gestiona solicitudes de visita</li>
+                        <li class="benefit__item" data-i18n="landing.host4">Consulta la demanda de tu zona</li>
                     </ul>
                 </article>
             </div>
         </section>
 
-        <section class="section section--white" id="experiencias">
-            <h2 class="section__title">Experiencias</h2>
+        <section class="section section--surface" id="experiencias" aria-labelledby="stories-title">
+            <h2 class="section__title" id="stories-title" data-i18n="landing.storiesTitle">Experiencias</h2>
             <div class="testimonials">
                 <figure class="card testimonial">
-                    <p class="testimonial__rating" aria-label="5 de 5 estrellas"></p>
-                    <blockquote class="testimonial__quote">“Encontré cuarto a 15 minutos de la UPC y pude ver las reglas antes de ir.”</blockquote>
+                    <p class="testimonial__rating" data-i18n-aria="landing.rating" aria-label="5 de 5 estrellas"></p>
+                    <blockquote class="testimonial__quote" data-i18n="landing.quote1">“Encontré cuarto a 15 minutos de la UPC y pude ver las reglas antes de ir.”</blockquote>
                     <figcaption class="testimonial__author">
-                        <span class="testimonial__avatar"></span>
-                        Lucía R. · Estudiante de Ingeniería
+                        <span class="testimonial__avatar" aria-hidden="true">L</span>
+                        <span data-i18n="landing.author1">Lucía R. · Estudiante de Ingeniería</span>
                     </figcaption>
                 </figure>
                 <figure class="card testimonial">
-                    <p class="testimonial__rating" aria-label="5 de 5 estrellas"></p>
-                    <blockquote class="testimonial__quote">“Comparar tres opciones lado a lado me ahorró dos visitas.”</blockquote>
+                    <p class="testimonial__rating" data-i18n-aria="landing.rating" aria-label="5 de 5 estrellas"></p>
+                    <blockquote class="testimonial__quote" data-i18n="landing.quote2">“Comparar tres opciones lado a lado me ahorró dos visitas.”</blockquote>
                     <figcaption class="testimonial__author">
-                        <span class="testimonial__avatar"></span>
-                        Diego S. · Estudiante de Arquitectura
+                        <span class="testimonial__avatar" aria-hidden="true">D</span>
+                        <span data-i18n="landing.author2">Diego S. · Estudiante de Arquitectura</span>
                     </figcaption>
                 </figure>
                 <figure class="card testimonial">
-                    <p class="testimonial__rating" aria-label="5 de 5 estrellas"></p>
-                    <blockquote class="testimonial__quote">“Recibo interesados con perfil verificado y elijo con calma.”</blockquote>
+                    <p class="testimonial__rating" data-i18n-aria="landing.rating" aria-label="5 de 5 estrellas"></p>
+                    <blockquote class="testimonial__quote" data-i18n="landing.quote3">“Recibo interesados con perfil verificado y elijo con calma.”</blockquote>
                     <figcaption class="testimonial__author">
-                        <span class="testimonial__avatar"></span>
-                        Andrea M. · Anfitriona en Surco
+                        <span class="testimonial__avatar" aria-hidden="true">A</span>
+                        <span data-i18n="landing.author3">Andrea M. · Anfitriona en Surco</span>
                     </figcaption>
                 </figure>
             </div>
         </section>
 
-        <section class="cta">
-            <h2 class="cta__title">¿Listo para encontrar tu próxima habitación?</h2>
-            <p class="cta__text">Crea tu cuenta gratis y elige si buscas o publicas una habitación.</p>
-            <a class="button button--light" href="pages/auth/crear-cuenta.html">Crear cuenta</a>
+        <section class="cta" id="novedades" aria-labelledby="cta-title">
+            <div class="cta__copy">
+                <h2 class="cta__title" id="cta-title" data-i18n="landing.ctaTitle">¿Todavía no buscas? Te avisamos</h2>
+                <p class="cta__text" data-i18n="landing.ctaText">Déjanos tu correo y te escribimos cuando haya habitaciones nuevas cerca de tu campus.</p>
+            </div>
+            <form class="signup" id="signup-form" novalidate>
+                <div class="signup__field">
+                    <label class="signup__label" for="signup-correo" data-i18n="landing.formEmail">Correo electrónico</label>
+                    <input class="signup__input" id="signup-correo" name="correo" type="email" autocomplete="email" required maxlength="120" data-i18n-placeholder="landing.formEmailPlaceholder" placeholder="nombre@upc.edu.pe" aria-describedby="signup-correo-error">
+                    <p class="signup__error rf-field-error" id="signup-correo-error" data-validation-error hidden></p>
+                </div>
+                <div class="signup__field">
+                    <label class="signup__label" for="signup-perfil" data-i18n="landing.formProfile">Me interesa</label>
+                    <select class="signup__input" id="signup-perfil" name="perfil" required aria-describedby="signup-perfil-error">
+                        <option value="" data-i18n="landing.formChoose">Elige una opción</option>
+                        <option value="estudiante" data-i18n="landing.formStudent">Buscar habitación</option>
+                        <option value="anfitrion" data-i18n="landing.formHost">Publicar una habitación</option>
+                    </select>
+                    <p class="signup__error rf-field-error" id="signup-perfil-error" data-validation-error hidden></p>
+                </div>
+                <button class="button button--light signup__submit" type="submit" data-i18n="landing.formSubmit">Avísame</button>
+                <p class="signup__status" id="signup-status" role="status" aria-live="polite" hidden></p>
+            </form>
         </section>
     </main>
 
     <footer class="landing-footer">
         <div class="landing-footer__brand">
             <p class="landing-footer__name">RoomFinder</p>
-            <p class="landing-footer__copy">© 2026 RoomsCo · Lima, Perú</p>
+            <p class="landing-footer__copy" data-i18n="landing.copy">© 2026 RoomsCo · Lima, Perú</p>
         </div>
-        <nav class="landing-footer__nav" aria-label="Enlaces del pie de página">
-            <a class="landing-footer__link" href="#">Términos</a>
-            <a class="landing-footer__link" href="#">Privacidad</a>
-            <a class="landing-footer__link" href="#">Contacto</a>
-            <a class="landing-footer__link" href="#">Ayuda</a>
-            <a class="lang-switch" href="#" aria-label="Cambiar idioma">
+        <nav class="landing-footer__nav" data-i18n-aria="landing.footerLabel" aria-label="Enlaces del pie de página">
+            <a class="landing-footer__link" href="terminos.html" data-i18n="landing.terms">Términos de Servicio</a>
+            <a class="landing-footer__link" href="terminos.html#privacidad" data-i18n="landing.privacy">Privacidad</a>
+            <a class="landing-footer__link" href="#novedades" data-i18n="landing.contact">Contacto</a>
+            <a class="landing-footer__link" href="#como-funciona" data-i18n="landing.help">Ayuda</a>
+            <button class="lang-switch" type="button" data-cambiar-idioma>
                 <img src="img/icon-globe.svg" alt="" width="14" height="14">
-                <span>ES | EN</span>
-            </a>
+                <span class="lang-switch__option" data-idioma="es_419">ES</span>
+                <span class="lang-switch__divider" aria-hidden="true">|</span>
+                <span class="lang-switch__option" data-idioma="en_US">EN</span>
+            </button>
         </nav>
     </footer>
+
+    <script defer src="js/localstorage.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/validacion.js"></script>
+    <script defer src="js/landing.js"></script>
 </body>
 </html>
