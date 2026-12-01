@@ -1,44 +1,49 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-419">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selección de rol | RoomFinder</title>
-    <link rel="stylesheet" href="../../css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué quieres hacer hoy? | RoomFinder</title>
+<link rel="stylesheet" href="../../css/styles.css">
 </head>
-<body class="auth auth--seleccion-rol">
-    <header class="auth-header">
-        <a class="auth-brand" href="../../index.html">
-            <span class="auth-brand__mark"><img src="../../img/auth/map-pin-house.svg" alt="" width="18" height="18"></span>
-            <span class="auth-brand__name">RoomFinder</span>
-        </a>
-    </header>
-
-    <main class="auth-main auth-main--wide" id="seleccion-rol">
-        <section class="role" aria-labelledby="rol-titulo">
-            <header class="role__heading">
-                <h1 class="role__title" id="rol-titulo">¿Qué quieres hacer hoy?</h1>
-                <p class="role__text">Elige una opción para personalizar tu experiencia.</p>
-            </header>
-            <nav class="role__options" id="opciones-rol" aria-label="Elige tu rol">
-                <a class="role-card" href="verificar-correo.html">
-                    <img class="role-card__icon" src="../../img/auth/locate.svg" alt="" width="32" height="32">
-                    <h2 class="role-card__title">Busco alojamiento</h2>
-                    <p class="role-card__text">Compara precio, ubicación y convivencia.</p>
-                </a>
-                <a class="role-card" href="../anfitrion/panel.html">
-                    <img class="role-card__icon" src="../../img/auth/circle-x.svg" alt="" width="32" height="32">
-                    <h2 class="role-card__title">Ofrezco una habitación</h2>
-                    <p class="role-card__text">Publica, recibe solicitudes y elige roomie.</p>
-                </a>
-            </nav>
-            <p class="role__error" id="rol-ayuda">
-                <img src="../../img/auth/alert.svg" alt="" width="20" height="20">
-                Elige un rol para continuar.
-            </p>
-            <!-- Estado inicial del mock-up. Las tarjetas enlazan a cada flujo sin guardar el rol. -->
-            <span class="role__continue" aria-disabled="true">Continuar</span>
-        </section>
-    </main>
+    <body class="auth rf-access" data-auth-page="role">
+<a class="rf-skip" href="#contenido" data-i18n="acceso.skip">Ir al contenido</a><header class="rf-header"><a class="rf-brand" href="../../index.html"><span class="rf-brand-mark"><img src="../../img/auth/map-pin-house.svg" width="24" height="24" alt=""></span>RoomFinder</a>
+    <label class="rf-language"><span data-i18n="acceso.language">Idioma</span><select id="rf-language" aria-label="Idioma" data-i18n-aria="acceso.language"><option value="es_419">Español</option>
+<option value="en_US">English</option></select></label></header>
+    <main class="rf-access-layout" id="contenido"><aside class="rf-intro"><p data-i18n="acceso.eyebrow" class="rf-eyebrow">TU SIGUIENTE ETAPA</p>
+    <h2 data-i18n="acceso.intro">Un espacio para vivir. Un lugar para conectar.</h2>
+    <p data-i18n="acceso.introText">Encuentra una habitación cerca de tu campus y empieza con lo que importa: sentirte en casa.</p>
+    <img src="../../img/habitacion-luminosa.jpg" alt="Habitación luminosa con escritorio" data-i18n-alt="acceso.roomAlt" width="640" height="400">
+    <p data-i18n="acceso.introFoot" class="rf-intro-note">Tu cuenta conecta la búsqueda, las visitas y tus preferencias.</p></aside><section class="rf-card" aria-labelledby="page-title"><ol class="rf-steps" aria-label="Registro" data-i18n-aria="acceso.signup">
+<li>
+<span class="rf-step-number">1</span><span data-i18n="acceso.step1">Cuenta</span>
+</li>
+<li aria-current="step">
+<span class="rf-step-number">2</span><span data-i18n="acceso.step2">Tu rol</span>
+</li>
+<li>
+<span class="rf-step-number">3</span><span data-i18n="acceso.step3">Verificación</span>
+</li>
+</ol>
+    <h1 data-i18n="acceso.roleTitle" id="page-title">¿Qué quieres hacer hoy?</h1>
+<p data-i18n="acceso.roleSub" class="rf-subtitle">Elige cómo vas a usar RoomFinder.</p>
+<form id="role-form" class="rf-form" novalidate>
+<fieldset class="rf-roles">
+<legend class="rf-sr-only" data-i18n="acceso.choose">Elige tu rol</legend>
+<label class="rf-role"><input type="radio" id="rol-estudiante" name="rol" value="estudiante" required aria-describedby="rol-error"><span><strong data-i18n="acceso.student">Busco alojamiento</strong><span data-i18n="acceso.studentSub">Compara habitaciones y coordina tus visitas.</span></span></label><label class="rf-role"><input type="radio" id="rol-anfitrion" name="rol" value="anfitrion" required aria-describedby="rol-error"><span><strong data-i18n="acceso.host">Ofrezco una habitación</strong><span data-i18n="acceso.hostSub">Publica tu espacio y conoce a los interesados.</span></span></label>
+</fieldset>
+<p id="rol-error" class="rf-field-error" data-validation-error hidden></p>
+<div id="university-email" hidden><div class="rf-field">
+<label for="correo-universitario" data-i18n="acceso.field-correo-universitario-Correo universitario">Correo universitario</label>
+    <div class="rf-input-wrap"><input id="correo-universitario" name="correo-universitario" type="email" aria-describedby="correo-universitario-hint correo-universitario-error" autocomplete="email" maxlength="254"></div>
+    <p data-i18n="acceso.correo-universitarioHintUsa el dominio educativo de tu universidad, por ejemplo @upc.edu.pe." id="correo-universitario-hint" class="rf-hint">Usa el dominio educativo de tu universidad, por ejemplo @upc.edu.pe.</p>
+<p class="rf-field-error" id="correo-universitario-error" data-validation-error hidden></p>
+</div></div>
+<div class="rf-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<button data-i18n="acceso.continue" class="rf-button" type="submit">Continuar</button>
+</form>
+<button type="button" class="rf-link" data-logout data-i18n="acceso.otherAccount">Usar otra cuenta</button></section></main>
+    <footer class="rf-footer"><a data-i18n="acceso.terms" class="rf-link" href="../../terminos.html">Términos de servicio</a><span>RoomFinder · 2026</span></footer>
+    <script defer src="../../js/localstorage.js"></script><script defer src="../../js/datos.js"></script><script defer src="../../js/i18n.js"></script><script defer src="../../js/validacion.js"></script><script defer src="../../js/auth.js"></script>
 </body>
 </html>
