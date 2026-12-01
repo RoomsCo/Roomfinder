@@ -1,6 +1,6 @@
 # Validación con usuarios · Guion de entrevistas (TB4)
 
-> **Para:** Carlos, Santiago, Jeremy y Williams · **Cuándo:** mar 1 dic, después del despliegue
+> **Para:** Carlos, Santiago, Jeremy y Williams · **Cuándo:** mar 1 dic (día de la entrega, 23:00), en cuanto la versión esté desplegada
 > **Qué se compara:** el mismo objetivo hecho por dos caminos: **formulario o tabla** contra **asistente con IA**.
 
 ## Lo que pide el anuncio del 27 nov
@@ -11,11 +11,15 @@
 | Tareas concretas, no "navega y opina" | Una tarea por segmento, que se lee tal cual y tiene un criterio de éxito |
 | Preguntas puntuales en cada paso | Preguntas fijas después de cada camino y al comparar |
 | Puntos de mejora en cada entrevista | Mínimo 1 por camino. Si dicen "todo bien", se repregunta (sección 5) |
-| Grabado y subido a YouTube | Un video por entrevista, con enlace y hallazgos en el consolidado (sección 9) |
+| Grabado y subido a YouTube | Un video por entrevista, **editado de 3 a 5 minutos**, con enlace y hallazgos en el consolidado (sección 9) |
 
 > Fuente: resumen del anuncio en `apuntes/tb4-sprint2.html` (sección "Anuncio del 27 de noviembre").
 > El texto original del anuncio no está guardado en el repo. ⚠️ PENDIENTE: confirmar con el profesor
 > en qué capítulo va esta sección. El anuncio no lo dice; se propone el Cap. VI, junto a la evaluación heurística.
+> **La rúbrica del TB4 no tiene un criterio propio para esta sección** (`Rubrica_TB4_1ACC0237_202620.xlsx`):
+> la pide solo el anuncio. Por eso el formato del video y de la tabla se toma de la última validación que
+> pidió el enunciado, la **3.6 Validación del Prototipo** (`Enunciado_Trabajo_Final.pdf`): video editado de
+> 3 a 5 minutos y una tabla por entrevista (sección 9.1).
 
 ## ⚠️ Decisiones del grupo antes de entrevistar
 
@@ -65,7 +69,7 @@ Si algo de esta tabla no está desplegado el día de las entrevistas, la tarea d
 **Anfitrión** es el mismo perfil del Segmento 2 del TB1: un estudiante que **ya tiene el espacio y busca
 roomie**. Se le tutea (`proyecto/propuestas/guion_entrevistas_v2.md`, Segmento 2).
 
-## Flujo de cada sesión (15 a 20 min)
+## Flujo de cada sesión (15 a 20 min grabados → video editado de 3 a 5 min)
 
 ```
  ┌──────────┐   ┌──────────────┐   ┌──────────────┐   ┌───────────┐
@@ -266,7 +270,9 @@ Se llena **durante** la sesión. De aquí salen el consolidado y las correccione
 
 | Paso | Detalle |
 |---|---|
+| **Editar el video a 3 a 5 minutos** | Lo pide el enunciado: *"versión editada (no el video completo sin editar)"* (3.6). Deja: la tarea leída, cada camino (puede ir acelerado), el momento donde duda o se equivoca, la comparación y los puntos de mejora. Corta los silencios y la preparación |
 | Subir el video a YouTube | Con la misma visibilidad que en el TB1. Título: `RoomFinder TB4 · Validación · <Segmento> · <Nombre>` |
+| Sacar un screenshot del video | Va en la tabla de la entrevista (9.1). Que se vea al entrevistado usando el asistente |
 | Pasar el enlace y la hoja de observación a Williams | Antes de la entrega del mar 1 dic. ⚠️ PENDIENTE: hora límite (antes de las 23:00) |
 | Avisar en el grupo si el asistente falló | Si fallan el micrófono o la API, **no se repite la entrevista**: el fallo es un hallazgo y se anota |
 
@@ -274,16 +280,32 @@ Se llena **durante** la sesión. De aquí salen el consolidado y las correccione
 
 ## 9 · Consolidado (lo llena Williams)
 
-### 9.1 · Videos
+### 9.1 · Tabla de cada entrevista (formato del enunciado, 3.6)
 
-| # | Entrevistado | Segmento | Entrevistador | Fecha | Enlace de YouTube |
-|---|---|---|---|---|---|
-| 1 | ⚠️ PENDIENTE | Estudiante | Jeremy | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 2 | ⚠️ PENDIENTE | Estudiante | Jeremy | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 3 | ⚠️ PENDIENTE | Estudiante | Santiago | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 4 | ⚠️ PENDIENTE | Anfitrión | Williams | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 5 | ⚠️ PENDIENTE | Anfitrión | Williams | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 6 | ⚠️ PENDIENTE | Anfitrión | Carlos | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+Una tabla por entrevista (6 en total), con los campos de la **3.6 Validación del Prototipo**. El resumen de
+hallazgos sale de las secciones 9.2 y 9.3.
+
+| Campo | Entrevista N |
+|---|---|
+| Segmento objetivo | Estudiante que busca · Anfitrión |
+| Nombres y Apellidos del integrante | ⚠️ PENDIENTE |
+| Nombres y Apellidos del usuario evaluador | ⚠️ PENDIENTE |
+| Edad del entrevistado | ⚠️ PENDIENTE |
+| Distrito del entrevistado | ⚠️ PENDIENTE |
+| Screenshot del video | ⚠️ PENDIENTE |
+| URL de YouTube | ⚠️ PENDIENTE |
+| Resumen descriptivo de los hallazgos de usabilidad | ⚠️ PENDIENTE: formulario contra asistente, en 3 a 5 líneas |
+
+**Índice de las 6 entrevistas**
+
+| # | Segmento | Integrante | Usuario evaluador | URL de YouTube |
+|---|---|---|---|---|
+| 1 | Estudiante | Jeremy | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 2 | Estudiante | Jeremy | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 3 | Estudiante | Santiago | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 4 | Anfitrión | Williams | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 5 | Anfitrión | Williams | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 6 | Anfitrión | Carlos | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
 
 ### 9.2 · Resultados por entrevista
 
@@ -298,7 +320,7 @@ Se llena **durante** la sesión. De aquí salen el consolidado y las correccione
 
 ### 9.3 · Hallazgos de cada video
 
-Se repite este bloque una vez por entrevista (6 veces).
+Se repite este bloque una vez por entrevista (6 veces). De aquí sale el "Resumen descriptivo" de la tabla 9.1 y los "ajustes realizados" que pide la 3.6 (sección 9.4).
 
 **Entrevista N · ⚠️ PENDIENTE: nombre · Segmento · [enlace de YouTube]**
 
@@ -315,6 +337,6 @@ Se repite este bloque una vez por entrevista (6 veces).
 |---|---|---|---|---|
 | | | | | |
 
-> **Matiz para el análisis:** el camino con IA siempre va **segundo**, como en el ejemplo del anuncio.
-> Para entonces el entrevistado ya conoce la tarea y la habitación, así que la IA parte con ventaja. Si
+> **Matiz para el análisis:** el camino con IA siempre va **segundo** (el anuncio dice "formulario
+> tradicional contra el agente vía voz", en ese orden). Para entonces el entrevistado ya conoce la tarea y la habitación, así que la IA parte con ventaja. Si
 > sale más rápida, hay que decirlo en los hallazgos y no atribuírselo solo al asistente.
