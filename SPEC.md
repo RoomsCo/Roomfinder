@@ -18,8 +18,9 @@ Sitio web responsivo donde estudiantes universitarios encuentran habitaciones ce
 ├── index.html                  # 01 Landing page
 ├── terminos.html               # Términos de Servicio (enlazados en el footer de la landing y de la app)
 ├── netlify.toml                # Qué publica Netlify y dónde están las funciones
-├── .env.example                # ANTHROPIC_API_KEY=… · el .env real nunca se sube
-├── netlify/functions/chat.js   # Proxy a la API de Claude: agrega la clave en el servidor
+├── .env.example                # IA_API_KEY y GOOGLE_MAPS_KEY · el .env real nunca se sube
+├── netlify/functions/chat.js   # Proxy al modelo de IA (FreeRouter): agrega la clave en el servidor
+├── netlify/functions/mapa.js   # Entrega la clave de Google Maps al navegador desde las variables de Netlify
 ├── css/
 │   ├── styles.css              # El único CSS que enlaza cada página: reúne los demás con @import
 │   ├── base.css                # Tokens del Figma, reset y base
@@ -41,7 +42,7 @@ Sitio web responsivo donde estudiantes universitarios encuentran habitaciones ce
 │   ├── visitas.js              # 11 a 13: solicitar, confirmar, mis solicitudes
 │   ├── perfil.js               # 14
 │   ├── anfitrion.js            # 15 a 19: panel, publicación, solicitudes, interesados, reportes
-│   └── agent.js                # Asistente: herramientas, bucle con Claude, micrófono y voz
+│   └── agent.js                # Asistente: herramientas, bucle con el modelo de IA, micrófono y voz
 ├── img/
 └── pages/
     ├── auth/                   # 02 login · 03 recuperar-contrasena · 04 crear-cuenta · 05 seleccion-rol · 06 verificar-correo
@@ -59,7 +60,7 @@ iniciales están en `js/datos.js`. Las ramas del Sprint 2 solo encajan si todas 
 |---|---|
 | `rf_usuarios` | `[{ id, nombre, correo, contrasena, rol, verificado, celular, carrera, sobreMi, horario?, preferencias }]` |
 | `rf_sesion_actual` | `{ id, nombre, correo, rol }` o `null` si no hay sesión. Se lee con `leerDatos("rf_sesion_actual", null)` |
-| `rf_habitaciones` | `[{ id, anfitrionId, titulo, distrito, precio, minutos, campus, servicios: [], imagen, disponible, descripcion }]` |
+| `rf_habitaciones` | `[{ id, anfitrionId, titulo, distrito, precio, minutos, campus, servicios: [], imagen, disponible, descripcion, anfitrionVive, reglas }]` |
 | `rf_visitas` | `[{ id, habitacionId, estudianteId, fecha: "AAAA-MM-DD", hora: "HH:MM", mensaje, estado }]` |
 | `rf_favoritos` | `[{ usuarioId, habitacionId }]` |
 | `rf_idioma` | `"es_419"` o `"en_US"` |
@@ -69,9 +70,31 @@ iniciales están en `js/datos.js`. Las ramas del Sprint 2 solo encajan si todas 
 - `preferencias`: `{ descanso, visitas, limpieza, ruido, mascotas }` con estos valores:
   `descanso` `antes-23 | 23-01 | despues-01` · `visitas` `nunca | ocasionales | frecuentes` ·
   `limpieza` `diaria | 2-semana | semanal` · `ruido` `bajo | moderado | indiferente` ·
-  `mascotas` `tiene | acepta | sin`. Los anfitriones tienen `preferencias: null`.
+  `mascotas` `tiene | acepta | sin`. En un anfitrión, `preferencias` es **lo que espera de su roomie**
+  (o `null` si aún no lo llena).
 - Los **interesados** de una habitación no se guardan aparte: son los estudiantes que tienen una visita en ella.
-- `imagen` es solo el nombre del archivo en `img/`; cada página le antepone su ruta relativa.
+- **Reglas de convivencia** de una habitación. Tienen la misma forma y los mismos valores que `preferencias`:
+
+  | `anfitrionVive` | Caso | De dónde salen las reglas |
+  |---|---|---|
+  | `true` | Busca roomie: comparte la casa | `preferencias` del anfitrión. Son las de la **persona**: iguales en todas sus publicaciones, y `reglas` va `null` |
+  | `false` | Solo alquila: puede tener varias habitaciones en distintos lugares | `reglas` de **esa habitación**: cada una puede ser distinta |
+
+  Todas las pantallas las leen con la misma regla, sin tablas fijas por `id`:
+
+  ```js
+  const reglasDe = (habitacion, anfitrion) =>
+    habitacion.anfitrionVive ? anfitrion?.preferencias ?? null : habitacion.reglas ?? null;
+  ```
+
+  Si el resultado es `null`, la compatibilidad no se calcula y se muestra "Sin reglas para comparar".
+- `imagen` puede ser de dos formas: el **nombre de un archivo** en `img/` (los datos iniciales) o una **data URL**
+  (`"data:image/jpeg;base64,…"`) cuando la foto se subió desde la 16 o desde el asistente. Toda pantalla que pinte
+  una habitación usa la misma regla:
+
+  ```js
+  const rutaFoto = (imagen) => (imagen?.startsWith("data:") ? imagen : `../../img/${imagen}`);
+  ```
 - Los `id` nuevos se generan con `Date.now()`.
 - La habitación que abre el detalle o la solicitud va en la URL: `detalle-habitacion.html?id=3`.
 - Usuarios de prueba: `maria.lopez@upc.edu.pe` (estudiante) y `andrea.rios@gmail.com` (anfitriona), contraseña `12345678`.

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis publicaciones | RoomFinder</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="app">
+    <header class="app-header">
+        <a class="app-brand" href="panel.html">
+            <img class="app-brand__mark" src="../../img/logo-mark.svg" alt="" width="32" height="32">
+            <span class="app-brand__name">RoomFinder</span>
+        </a>
+        <nav class="app-nav" aria-label="Navegación del anfitrión" data-i18n-aria="anfitrion.nav.aria">
+            <a class="app-nav__link" href="panel.html" data-i18n="anfitrion.nav.panel">Panel</a>
+            <a class="app-nav__link app-nav__link--active" href="publicaciones.html" aria-current="page" data-i18n="anfitrion.nav.publicaciones">Publicaciones</a>
+            <a class="app-nav__link" href="solicitudes.html" data-i18n="anfitrion.nav.solicitudes">Solicitudes</a>
+            <a class="app-nav__link" href="reportes.html" data-i18n="anfitrion.nav.reportes">Reportes</a>
+            <a class="app-nav__link" href="#" data-i18n="anfitrion.nav.ayuda">Ayuda</a>
+        </nav>
+        <details class="user-menu">
+            <summary class="user-menu__boton" data-i18n-aria="anfitrion.menuUsuario" aria-label="Tu cuenta">
+                <b class="user-menu__avatar" id="anfitrion-avatar" aria-hidden="true"></b>
+                <b class="user-menu__nombre" id="anfitrion-usuario"></b>
+            </summary>
+            <div class="user-menu__panel">
+                <p class="user-menu__quien"><strong id="anfitrion-nombre-completo"></strong><small id="anfitrion-correo"></small></p>
+                <a class="user-menu__link" href="publicaciones.html" data-i18n="anfitrion.nav.misPublicaciones">Mis publicaciones</a>
+                <a class="user-menu__link" href="publicacion.html" data-i18n="anfitrion.nav.crear">Crear publicación</a>
+                <a class="user-menu__link user-menu__link--salir" href="../auth/login.html" data-logout data-i18n="anfitrion.nav.cerrarSesion">Cerrar sesión</a>
+            </div>
+        </details>
+        <a class="app-header__menu" href="#menu" aria-label="Abrir menú" data-i18n-aria="anfitrion.nav.abrirMenu">
+            <img src="../../img/icon-menu.svg" alt="" width="20" height="20">
+        </a>
+    </header>
+
+    <nav id="menu" class="mobile-menu" aria-label="Menú del anfitrión" data-i18n-aria="anfitrion.nav.menuAria">
+        <p class="mobile-menu__greeting" id="anfitrion-saludo-menu"></p>
+        <a class="mobile-menu__link" href="panel.html" data-i18n="anfitrion.nav.panel">Panel</a>
+        <a class="mobile-menu__link" href="publicaciones.html" aria-current="page" data-i18n="anfitrion.nav.publicaciones">Publicaciones</a>
+        <a class="mobile-menu__link" href="solicitudes.html" data-i18n="anfitrion.nav.solicitudes">Solicitudes</a>
+        <a class="mobile-menu__link" href="reportes.html" data-i18n="anfitrion.nav.reportes">Reportes</a>
+        <a class="mobile-menu__link" href="#" data-i18n="anfitrion.nav.ayuda">Ayuda</a>
+        <a class="mobile-menu__link" href="../auth/login.html" data-logout data-i18n="anfitrion.nav.cerrarSesion">Cerrar sesión</a>
+    </nav>
+
+    <main class="app-main">
+        <section class="page-head">
+            <div class="page-head__text">
+                <h1 class="page-head__title" data-i18n="publicaciones.titulo">Mis publicaciones</h1>
+                <p class="page-head__subtitle" id="publicaciones-resumen"></p>
+            </div>
+            <a class="app-button app-button--primary page-head__action" href="publicacion.html">
+                <img src="../../img/icon-plus.svg" alt="" width="16" height="16">
+                <span data-i18n="publicaciones.crear">Crear publicación</span>
+            </a>
+        </section>
+
+        <fieldset class="chips" id="publicaciones-filtros">
+            <legend class="chips__legend" data-i18n="publicaciones.filtrar">Filtrar publicaciones</legend>
+            <label class="chip" for="pub-todas"><input class="chip__input" id="pub-todas" name="estado" type="radio" value="todas" checked><span data-i18n="publicaciones.todas">Todas</span> <span class="chip__count" id="publicaciones-cuenta-todas"></span></label>
+            <label class="chip" for="pub-activas"><input class="chip__input" id="pub-activas" name="estado" type="radio" value="activas"><span data-i18n="publicaciones.activas">Activas</span> <span class="chip__count" id="publicaciones-cuenta-activas"></span></label>
+            <label class="chip" for="pub-pausadas"><input class="chip__input" id="pub-pausadas" name="estado" type="radio" value="pausadas"><span data-i18n="publicaciones.pausadas">Pausadas</span> <span class="chip__count" id="publicaciones-cuenta-pausadas"></span></label>
+        </fieldset>
+
+        <section class="my-listings" id="publicaciones-lista" data-i18n-aria="publicaciones.titulo"></section>
+    </main>
+
+    <p id="anfitrion-toast" class="toast" role="status" aria-live="polite"></p>
+    <div id="asistente"></div>
+    <script defer src="../../js/localstorage.js"></script>
+    <script defer src="../../js/datos.js"></script>
+    <script defer src="../../js/i18n.js"></script>
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="../../js/anfitrion.js"></script>
+    <script defer src="../../js/agent.js"></script>
+</body>
+</html>

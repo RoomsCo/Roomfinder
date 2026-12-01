@@ -1,4 +1,472 @@
 /* ==========================================================================
    Asistente RoomFinder: chat flotante, mensajes, micrófono y estado de voz.
-   Solo var(--…) de base.css.
+   Solo var(--…) de base.css. El HTML lo arma js/agent.js dentro de #asistente.
    ========================================================================== */
+
+.asistente__abrir {
+    position: fixed;
+    right: var(--page-gutter);
+    bottom: var(--space-4);
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+    border: 0;
+    border-radius: var(--radius-2xl);
+    background: var(--color-secondary);
+    color: var(--color-surface);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.asistente__abrir:hover {
+    background: var(--color-text);
+}
+
+.asistente__abrir[aria-expanded="true"] {
+    display: none;
+}
+
+/* Avatar: la chispa sobre un círculo verde azulado, la identidad del asistente */
+.asistente__avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: 50%;
+    background: var(--color-teal-soft);
+}
+
+.asistente__avatar::before {
+    content: "";
+    width: var(--space-4);
+    height: var(--space-4);
+    background: var(--color-secondary);
+    mask: url("../img/icon-sparkles.svg") center / contain no-repeat;
+}
+
+/* Ventana: pantalla completa en móvil, panel flotante en escritorio */
+.asistente__ventana {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+}
+
+.asistente__ventana[hidden] {
+    display: none;
+}
+
+.asistente__cabecera {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-secondary);
+    color: var(--color-surface);
+}
+
+.asistente__identidad {
+    flex: 1;
+    min-width: 0;
+}
+
+.asistente__titulo {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    font-weight: var(--font-weight-bold);
+}
+
+.asistente__subtitulo {
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
+.asistente__sonido,
+.asistente__nueva,
+.asistente__cerrar {
+    display: grid;
+    place-items: center;
+    width: var(--space-10);
+    height: var(--space-10);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+}
+
+.asistente__cerrar::before {
+    content: "";
+    width: var(--space-6);
+    height: var(--space-6);
+    background: var(--color-surface);
+    mask: url("../img/icon-x.svg") center / contain no-repeat;
+}
+
+.asistente__nueva::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: var(--color-surface);
+    mask: url("../img/icon-rotate-ccw.svg") center / contain no-repeat;
+}
+
+/* Altavoz: encendido muestra las ondas; apagado, la X */
+.asistente__sonido::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: var(--color-surface);
+    mask: url("../img/icon-volume-2.svg") center / contain no-repeat;
+}
+
+.asistente__sonido[aria-pressed="false"]::before {
+    mask-image: url("../img/icon-volume-x.svg");
+}
+
+.asistente__sonido:hover,
+.asistente__nueva:hover,
+.asistente__cerrar:hover {
+    background: var(--color-text);
+}
+
+/* Sugerencias bajo la bienvenida: se van con la primera pregunta */
+.asistente__sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.asistente__sugerencia {
+    min-height: 36px;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-secondary);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-secondary);
+    font-size: var(--font-size-caption);
+    text-align: left;
+    cursor: pointer;
+}
+
+.asistente__sugerencia:hover {
+    background: var(--color-soft);
+}
+
+/* Foto enviada, dentro de la conversación */
+.asistente__mensaje-foto {
+    width: 160px;
+    padding: 0;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Foto elegida que aún no se envía */
+.asistente__foto {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--font-size-caption);
+}
+
+.asistente__foto[hidden] {
+    display: none;
+}
+
+.asistente__foto-miniatura {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.asistente__foto-quitar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+}
+
+.asistente__foto-quitar::before {
+    content: "";
+    width: var(--space-4);
+    height: var(--space-4);
+    background: var(--color-text);
+    mask: url("../img/icon-x.svg") center / contain no-repeat;
+}
+
+.asistente__foto-quitar:hover {
+    background: var(--color-soft);
+}
+
+.asistente__mensajes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    overflow-y: auto;
+    background: var(--color-background);
+}
+
+.asistente__mensaje {
+    max-width: 85%;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.asistente__mensaje--bot {
+    align-self: flex-start;
+    border: 1px solid var(--color-border);
+    border-bottom-left-radius: var(--radius-sm);
+    background: var(--color-surface);
+}
+
+.asistente__mensaje--usuario {
+    align-self: flex-end;
+    border-bottom-right-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.asistente__mensaje--error {
+    align-self: flex-start;
+    border: 1px solid var(--color-error);
+    background: var(--color-error-soft);
+    color: var(--color-error);
+}
+
+/* Indicador de "escribiendo": tres puntos */
+.asistente__escribiendo {
+    display: inline-flex;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+}
+
+.asistente__escribiendo span {
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: 50%;
+    background: var(--color-muted);
+}
+
+.asistente__estado-voz {
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-error-soft);
+    color: var(--color-error);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+}
+
+.asistente__estado-voz[hidden] {
+    display: none;
+}
+
+.asistente__formulario {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.asistente__campo {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.asistente__campo:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.asistente__adjuntar,
+.asistente__microfono,
+.asistente__enviar {
+    flex: none;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.asistente__adjuntar,
+.asistente__microfono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.asistente__microfono::before {
+    content: "";
+    width: var(--space-6);
+    height: var(--space-6);
+    background: var(--color-text);
+    mask: url("../img/icon-mic.svg") center / contain no-repeat;
+}
+
+.asistente__adjuntar::before {
+    content: "";
+    width: var(--space-6);
+    height: var(--space-6);
+    background: var(--color-text);
+    mask: url("../img/icon-image-plus.svg") center / contain no-repeat;
+}
+
+.asistente__adjuntar[hidden] {
+    display: none;
+}
+
+.asistente__adjuntar:hover,
+.asistente__microfono:hover {
+    background: var(--color-soft);
+}
+
+.asistente__microfono--activo,
+.asistente__microfono--activo:hover {
+    border-color: var(--color-error);
+    background: var(--color-error);
+}
+
+.asistente__microfono--activo::before {
+    background: var(--color-surface);
+}
+
+.asistente__microfono[hidden] {
+    display: none;
+}
+
+.asistente__enviar {
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    background: var(--color-primary);
+    color: var(--color-surface);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
+}
+
+.asistente__enviar:hover {
+    background: var(--color-hover);
+}
+
+.asistente__enviar:disabled {
+    background: var(--color-disabled);
+    cursor: not-allowed;
+}
+
+.asistente__abrir:focus-visible,
+.asistente__sonido:focus-visible,
+.asistente__nueva:focus-visible,
+.asistente__cerrar:focus-visible,
+.asistente__sugerencia:focus-visible,
+.asistente__foto-quitar:focus-visible,
+.asistente__adjuntar:focus-visible,
+.asistente__microfono:focus-visible,
+.asistente__enviar:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.asistente__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .asistente__abrir {
+        bottom: var(--space-6);
+    }
+
+    .asistente__ventana {
+        inset: auto var(--page-gutter) var(--space-6) auto;
+        width: 400px;
+        height: 560px;
+        max-height: calc(100vh - var(--space-12));
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+    }
+}
+
+/* Movimiento discreto, solo si el usuario no pidió reducirlo */
+@media (prefers-reduced-motion: no-preference) {
+    .asistente__abrir,
+    .asistente__cerrar,
+    .asistente__microfono,
+    .asistente__enviar {
+        transition: background-color 150ms ease;
+    }
+
+    .asistente__mensaje {
+        animation: asistente-aparecer 180ms ease-out;
+    }
+
+    .asistente__escribiendo span {
+        animation: asistente-punto 1s infinite ease-in-out;
+    }
+
+    .asistente__escribiendo span:nth-child(2) {
+        animation-delay: 150ms;
+    }
+
+    .asistente__escribiendo span:nth-child(3) {
+        animation-delay: 300ms;
+    }
+
+    .asistente__microfono--activo {
+        animation: asistente-latido 1.2s infinite ease-in-out;
+    }
+}
+
+@keyframes asistente-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-1));
+    }
+}
+
+@keyframes asistente-punto {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes asistente-latido {
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* El botón flotante no tapa lo último de la página (por ejemplo, "Guardar cambios" en la 16) */
+body:has(#asistente) .app-main {
+    padding-bottom: 88px;
+}
