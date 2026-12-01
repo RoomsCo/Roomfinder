@@ -59,12 +59,13 @@ Si algo de esta tabla no está desplegado el día de las entrevistas, la tarea d
 
 ## Reparto
 
+**Por definir en el grupo.** Hacen falta 6 entrevistas: **3 estudiantes que buscan y 3 anfitriones**
+(mínimo 3 por segmento). Cada uno avisa cuántas puede hacer y de qué segmento, y se anota aquí:
+
 | Entrevistador | Segmento | Entrevistas |
 |---|---|---|
-| Jeremy | Estudiante que busca | 2 |
-| Santiago | Estudiante que busca | 1 |
-| Williams | Anfitrión | 2 |
-| Carlos | Anfitrión | 1 |
+| ⚠️ PENDIENTE | Estudiante que busca | |
+| ⚠️ PENDIENTE | Anfitrión | |
 
 **Anfitrión** es el mismo perfil del Segmento 2 del TB1: un estudiante que **ya tiene el espacio y busca
 roomie**. Se le tutea (`proyecto/propuestas/guion_entrevistas_v2.md`, Segmento 2).
@@ -300,12 +301,12 @@ hallazgos sale de las secciones 9.2 y 9.3.
 
 | # | Segmento | Integrante | Usuario evaluador | URL de YouTube |
 |---|---|---|---|---|
-| 1 | Estudiante | Jeremy | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 2 | Estudiante | Jeremy | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 3 | Estudiante | Santiago | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 4 | Anfitrión | Williams | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 5 | Anfitrión | Williams | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
-| 6 | Anfitrión | Carlos | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 1 | Estudiante | ⚠️ PENDIENTE | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 2 | Estudiante | ⚠️ PENDIENTE | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 3 | Estudiante | ⚠️ PENDIENTE | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 4 | Anfitrión | ⚠️ PENDIENTE | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 5 | Anfitrión | ⚠️ PENDIENTE | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
+| 6 | Anfitrión | ⚠️ PENDIENTE | ⚠️ PENDIENTE | ⚠️ PENDIENTE |
 
 ### 9.2 · Resultados por entrevista
 
