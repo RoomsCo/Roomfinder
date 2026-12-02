@@ -719,7 +719,8 @@ const asistenteMontar = (contenedor) => {
   const estadoVoz = asistenteCrear("p", { class: "asistente__estado-voz", "aria-live": "polite", "data-i18n": "asistente.escuchando" });
   estadoVoz.hidden = true;
 
-  const formulario = asistenteCrear("form", { class: "asistente__formulario", id: "asistente-formulario", novalidate: "" });
+  // data-validacion-lista: validacion.js (landing, perfil, 16) no debe pintar "Completa este campo." en el chat
+  const formulario = asistenteCrear("form", { class: "asistente__formulario", id: "asistente-formulario", novalidate: "", "data-validacion-lista": "true" });
   const etiquetaCampo = asistenteCrear("label", { for: "asistente-campo", class: "asistente__oculto", "data-i18n": "asistente.campo" });
   const campo = asistenteCrear("input", {
     type: "text", id: "asistente-campo", class: "asistente__campo", autocomplete: "off", required: "",
