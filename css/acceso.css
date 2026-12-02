@@ -36,6 +36,9 @@ button.rf-link { background:none; border:0; min-height:var(--space-12); text-ali
 .rf-secondary { background:var(--color-surface); color:var(--color-text); border-color:var(--color-border); }
 .rf-secondary:hover { background:var(--color-soft); }
 .rf-access button:disabled,.rf-profile button:disabled { background:var(--color-disabled); color:var(--color-muted); border-color:var(--color-disabled); cursor:not-allowed; }
+.rf-access #resend-code { align-self:center; padding:var(--space-2) var(--space-4); text-align:center; background:transparent; border:0; }
+.rf-access #resend-code:disabled { text-decoration:none; }
+.rf-access #resend-status { text-align:center; }
 .rf-notice,.rf-status { padding:var(--space-4); background:var(--color-teal-soft); color:var(--color-secondary); border-radius:var(--radius-sm); font-size:var(--font-size-caption); line-height:var(--line-height-caption); overflow-wrap:anywhere; }
 .rf-status { background:var(--color-success-soft); color:var(--color-success); border-left:var(--space-1) solid var(--color-success); }
 .rf-status[data-error="true"] { color:var(--color-error); background:var(--color-error-soft); border-color:var(--color-error); }
