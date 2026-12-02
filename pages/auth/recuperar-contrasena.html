@@ -1,48 +1,33 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-419">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperar contraseña | RoomFinder</title>
-    <link rel="stylesheet" href="../../css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recupera tu contraseña | RoomFinder</title>
+<link rel="stylesheet" href="../../css/styles.css">
 </head>
-<body class="auth auth--recuperar-contrasena">
-    <header class="auth-header">
-        <a class="auth-brand" href="../../index.html">
-            <span class="auth-brand__mark"><img src="../../img/auth/map-pin-house.svg" alt="" width="18" height="18"></span>
-            <span class="auth-brand__name">RoomFinder</span>
-        </a>
-        <span class="auth-lang" aria-label="Idiomas del prototipo: español e inglés">
-            <img src="../../img/auth/globe.svg" alt="" width="14" height="14">
-            <span>ES | EN</span>
-        </span>
-    </header>
-
-    <main class="auth-main" id="recuperar-contrasena">
-        <section class="auth-card" aria-labelledby="recuperar-contrasena-titulo">
-            <a class="auth-back" href="login.html">
-                <img src="../../img/auth/arrow-left.svg" alt="" width="16" height="16">
-                Volver a iniciar sesión
-            </a>
-            <h1 class="auth-card__title" id="recuperar-contrasena-titulo">Recupera tu contraseña</h1>
-            <p class="auth-card__text">Escribe tu correo y te enviaremos un enlace para crear una nueva contraseña.</p>
-            <!-- TB3: navegación por enlaces; este formulario no envía datos. -->
-            <form class="auth-form" method="dialog">
-            <div class="auth-field">
-                <label class="auth-field__label" for="email">Correo electrónico</label>
-                <div class="auth-field__control">
-                    <img class="auth-field__icon" src="../../img/auth/mail.svg" alt="" width="16" height="16">
-                    <input class="auth-field__input" id="email" autocomplete="email" aria-describedby="email-error" name="email" type="email" value="maria.lopez@upc.edu.pe" required>
-                </div>
-                <p class="auth-field__error" id="email-error">Ingresa un correo válido, por ejemplo nombre@upc.edu.pe.</p>
-            </div>
-                <a class="auth-button" href="login.html">Enviar enlace</a>
-            </form>
-            <aside class="auth-notice auth-recovery__notice" id="recuperacion-ayuda" aria-label="Información de recuperación">
-                <img src="../../img/auth/circle-check.svg" alt="" width="16" height="16">
-                Si el correo está registrado, recibirás el enlace en unos minutos. El enlace vence en 30 minutos.
-            </aside>
-        </section>
-    </main>
+    <body class="auth rf-access" data-auth-page="recovery">
+<a class="rf-skip" href="#contenido" data-i18n="acceso.skip">Ir al contenido</a><header class="rf-header"><a class="rf-brand" href="../../index.html"><span class="rf-brand-mark"><img src="../../img/auth/map-pin-house.svg" width="24" height="24" alt=""></span>RoomFinder</a>
+    <label class="rf-language"><span data-i18n="acceso.language">Idioma</span><select id="rf-language" aria-label="Idioma" data-i18n-aria="acceso.language"><option value="es_419">Español</option>
+<option value="en_US">English</option></select></label></header>
+    <main class="rf-access-layout" id="contenido"><aside class="rf-intro"><p data-i18n="acceso.eyebrow" class="rf-eyebrow">TU SIGUIENTE ETAPA</p>
+    <h2 data-i18n="acceso.intro">Un espacio para vivir. Un lugar para conectar.</h2>
+    <p data-i18n="acceso.introText">Encuentra una habitación cerca de tu campus y empieza con lo que importa: sentirte en casa.</p>
+    <img src="../../img/habitacion-luminosa.jpg" alt="Habitación luminosa con escritorio" data-i18n-alt="acceso.roomAlt" width="640" height="400">
+    <p data-i18n="acceso.introFoot" class="rf-intro-note">Tu cuenta conecta la búsqueda, las visitas y tus preferencias.</p></aside><section class="rf-card" aria-labelledby="page-title">
+    <h1 data-i18n="acceso.recoveryTitle" id="page-title">Recupera tu contraseña</h1>
+<p data-i18n="acceso.recoverySub" class="rf-subtitle">Ingresa el correo que usaste al crear tu cuenta.</p>
+<a data-i18n="acceso.backLogin" class="rf-link" href="login.html">← Volver a iniciar sesión</a><form id="recovery-form" class="rf-form" novalidate>
+<div class="rf-field">
+<label for="correo" data-i18n="acceso.field-correo-Correo electrónico">Correo electrónico</label>
+    <div class="rf-input-wrap"><input id="correo" name="correo" type="email" aria-describedby="correo-error" required autocomplete="email" maxlength="254"></div>
+    <p class="rf-field-error" id="correo-error" data-validation-error hidden></p>
+</div>
+<div class="rf-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<button data-i18n="acceso.send" class="rf-button" type="submit">Solicitar enlace</button>
+</form>
+</section></main>
+    <footer class="rf-footer"><a data-i18n="acceso.terms" class="rf-link" href="../../terminos.html">Términos de servicio</a><span>RoomFinder · 2026</span></footer>
+    <script defer src="../../js/localstorage.js"></script><script defer src="../../js/datos.js"></script><script defer src="../../js/i18n.js"></script><script defer src="../../js/validacion.js"></script><script defer src="../../js/auth.js"></script>
 </body>
 </html>

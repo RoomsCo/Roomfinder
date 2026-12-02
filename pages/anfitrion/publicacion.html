@@ -12,113 +12,212 @@
             <img class="app-brand__mark" src="../../img/logo-mark.svg" alt="" width="32" height="32">
             <span class="app-brand__name">RoomFinder</span>
         </a>
-        <nav class="app-nav" aria-label="Navegación del anfitrión">
-            <a class="app-nav__link" href="panel.html">Panel</a>
-            <a class="app-nav__link app-nav__link--active" href="publicacion.html" aria-current="page">Publicaciones</a>
-            <a class="app-nav__link" href="solicitudes.html">Solicitudes</a>
-            <a class="app-nav__link" href="reportes.html">Reportes</a>
-            <a class="app-nav__link" href="#">Ayuda</a>
+        <nav class="app-nav" aria-label="Navegación del anfitrión" data-i18n-aria="anfitrion.nav.aria">
+            <a class="app-nav__link" href="panel.html" data-i18n="anfitrion.nav.panel">Panel</a>
+            <a class="app-nav__link app-nav__link--active" href="publicaciones.html" aria-current="page" data-i18n="anfitrion.nav.publicaciones">Publicaciones</a>
+            <a class="app-nav__link" href="solicitudes.html" data-i18n="anfitrion.nav.solicitudes">Solicitudes</a>
+            <a class="app-nav__link" href="reportes.html" data-i18n="anfitrion.nav.reportes">Reportes</a>
+            <a class="app-nav__link" href="#" data-i18n="anfitrion.nav.ayuda">Ayuda</a>
         </nav>
-        <a class="app-user" href="panel.html">
-            <img src="../../img/icon-circle-check.svg" alt="" width="14" height="14">
-            <span>Andrea</span>
-        </a>
-        <a class="app-header__menu" href="#menu" aria-label="Abrir menú">
+        <details class="user-menu">
+            <summary class="user-menu__boton" data-i18n-aria="anfitrion.menuUsuario" aria-label="Tu cuenta">
+                <b class="user-menu__avatar" id="anfitrion-avatar" aria-hidden="true"></b>
+                <b class="user-menu__nombre" id="anfitrion-usuario"></b>
+            </summary>
+            <div class="user-menu__panel">
+                <p class="user-menu__quien"><strong id="anfitrion-nombre-completo"></strong><small id="anfitrion-correo"></small></p>
+                <a class="user-menu__link" href="publicaciones.html" data-i18n="anfitrion.nav.misPublicaciones">Mis publicaciones</a>
+                <a class="user-menu__link" href="publicacion.html" data-i18n="anfitrion.nav.crear">Crear publicación</a>
+                <a class="user-menu__link user-menu__link--salir" href="../auth/login.html" data-logout data-i18n="anfitrion.nav.cerrarSesion">Cerrar sesión</a>
+            </div>
+        </details>
+        <a class="app-header__menu" href="#menu" aria-label="Abrir menú" data-i18n-aria="anfitrion.nav.abrirMenu">
             <img src="../../img/icon-menu.svg" alt="" width="20" height="20">
         </a>
     </header>
 
-    <nav id="menu" class="mobile-menu" aria-label="Menú del anfitrión">
-        <p class="mobile-menu__greeting">Hola, Andrea</p>
-        <a class="mobile-menu__link" href="panel.html">Panel</a>
-        <a class="mobile-menu__link" href="publicacion.html" aria-current="page">Publicaciones</a>
-        <a class="mobile-menu__link" href="solicitudes.html">Solicitudes</a>
-        <a class="mobile-menu__link" href="reportes.html">Reportes</a>
-        <a class="mobile-menu__link" href="#">Ayuda</a>
-        <a class="mobile-menu__link" href="../auth/login.html">Cerrar sesión</a>
+    <nav id="menu" class="mobile-menu" aria-label="Menú del anfitrión" data-i18n-aria="anfitrion.nav.menuAria">
+        <p class="mobile-menu__greeting" id="anfitrion-saludo-menu"></p>
+        <a class="mobile-menu__link" href="panel.html" data-i18n="anfitrion.nav.panel">Panel</a>
+        <a class="mobile-menu__link" href="publicaciones.html" aria-current="page" data-i18n="anfitrion.nav.publicaciones">Publicaciones</a>
+        <a class="mobile-menu__link" href="solicitudes.html" data-i18n="anfitrion.nav.solicitudes">Solicitudes</a>
+        <a class="mobile-menu__link" href="reportes.html" data-i18n="anfitrion.nav.reportes">Reportes</a>
+        <a class="mobile-menu__link" href="#" data-i18n="anfitrion.nav.ayuda">Ayuda</a>
+        <a class="mobile-menu__link" href="../auth/login.html" data-logout data-i18n="anfitrion.nav.cerrarSesion">Cerrar sesión</a>
     </nav>
 
     <main class="app-main">
-        <section class="request">
-            <h1 class="page-head__title">Crear publicación</h1>
-            <p class="page-head__subtitle">Paso 2 de 3 · Habitaciones y convivencia</p>
-            <div class="request__progress" aria-label="Paso 2 de 3"><span class="request__progress-bar request__progress-bar--half"></span></div>
+        <section class="page-head">
+            <div class="page-head__text">
+                <h1 class="page-head__title" id="publicacion-titulo" data-i18n="publicacion.tituloCrear">Crear publicación</h1>
+                <p class="page-head__subtitle" data-i18n="publicacion.subtitulo">Los estudiantes verán estos datos al buscar habitación.</p>
+            </div>
         </section>
 
-        <form class="publish" action="panel.html">
+        <p class="app-note" id="publicacion-aviso" hidden>
+            <img src="../../img/icon-info.svg" alt="" width="16" height="16">
+            <span data-i18n="publicacion.noEncontrada">No encontramos esa publicación entre las tuyas. Puedes crear una nueva.</span>
+        </p>
+
+        <form class="publish" id="publicacion-form" novalidate>
             <div class="publish__column">
-                <div class="app-field">
-                    <label class="app-field__label" for="vivienda">Nombre de vivienda</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="vivienda" name="vivienda" type="text" value="Depa Caminos del Inca" required>
-                        <img class="app-field__icon" src="../../img/icon-circle-check-success.svg" alt="" width="18" height="18">
+                <div class="publish__foto">
+                    <img class="publish__foto-vista" id="publicacion-foto-vista" src="../../img/hero-habitacion.jpg" alt="" width="480" height="300">
+                    <div class="publish__foto-acciones">
+                        <label class="app-button app-button--secondary publish__foto-boton" for="publicacion-foto">
+                            <img src="../../img/icon-image-plus.svg" alt="" width="18" height="18">
+                            <span data-i18n="publicacion.foto">Elegir foto</span>
+                            <input class="sr-only" id="publicacion-foto" name="foto" type="file" accept="image/*" aria-describedby="publicacion-foto-ayuda">
+                        </label>
+                        <p class="app-field__hint" id="publicacion-foto-ayuda" data-i18n="publicacion.fotoAyuda">Opcional. Si no eliges una, se usa una foto de ejemplo.</p>
                     </div>
                 </div>
+
                 <div class="app-field">
-                    <label class="app-field__label" for="distrito">Distrito</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="distrito" name="distrito" type="text" value="Santiago de Surco" required>
-                        <img class="app-field__icon" src="../../img/icon-circle-check-success.svg" alt="" width="18" height="18">
+                    <label class="app-field__label" for="publicacion-titulo-campo" data-i18n="publicacion.campoTitulo">Título</label>
+                    <input class="app-field__input" id="publicacion-titulo-campo" name="titulo" type="text" required minlength="5" maxlength="80" autocomplete="off" placeholder="Habitación luminosa cerca a UPC" data-i18n-placeholder="publicacion.campoTituloEjemplo" aria-describedby="publicacion-titulo-error">
+                    <p class="app-field__error" id="publicacion-titulo-error" data-validation-error hidden></p>
+                </div>
+
+                <div class="app-field">
+                    <label class="app-field__label" for="publicacion-distrito" data-i18n="publicacion.distrito">Distrito</label>
+                    <input class="app-field__input" id="publicacion-distrito" name="distrito" type="text" required minlength="3" maxlength="40" list="publicacion-distritos" autocomplete="off" aria-describedby="publicacion-distrito-error">
+                    <datalist id="publicacion-distritos">
+                        <option value="Santiago de Surco"></option>
+                        <option value="San Borja"></option>
+                        <option value="Miraflores"></option>
+                        <option value="San Isidro"></option>
+                        <option value="La Molina"></option>
+                        <option value="San Miguel"></option>
+                        <option value="Barranco"></option>
+                    </datalist>
+                    <p class="app-field__error" id="publicacion-distrito-error" data-validation-error hidden></p>
+                </div>
+
+                <div class="publish__fila">
+                    <div class="app-field">
+                        <label class="app-field__label" for="publicacion-precio" data-i18n="publicacion.precio">Precio mensual</label>
+                        <div class="app-field__control">
+                            <span class="app-field__prefix">S/</span>
+                            <input class="app-field__input" id="publicacion-precio" name="precio" type="number" inputmode="numeric" required min="100" max="10000" step="1" aria-describedby="publicacion-precio-ayuda publicacion-precio-error">
+                        </div>
+                        <p class="app-field__hint" id="publicacion-precio-ayuda" data-i18n="publicacion.precioAyuda">Entre S/ 100 y S/ 10 000.</p>
+                        <p class="app-field__error" id="publicacion-precio-error" data-validation-error hidden></p>
+                    </div>
+                    <div class="app-field">
+                        <label class="app-field__label" for="publicacion-minutos" data-i18n="publicacion.minutos">Minutos al campus</label>
+                        <input class="app-field__input" id="publicacion-minutos" name="minutos" type="number" inputmode="numeric" required min="1" max="180" step="1" aria-describedby="publicacion-minutos-ayuda publicacion-minutos-error">
+                        <p class="app-field__hint" id="publicacion-minutos-ayuda" data-i18n="publicacion.minutosAyuda">Entre 1 y 180.</p>
+                        <p class="app-field__error" id="publicacion-minutos-error" data-validation-error hidden></p>
                     </div>
                 </div>
+
                 <div class="app-field">
-                    <label class="app-field__label" for="precio">Precio mensual</label>
-                    <div class="app-field__control">
-                        <span class="app-field__prefix">S/</span>
-                        <input class="app-field__input" id="precio" name="precio" type="number" value="0" min="300" required>
-                    </div>
-                    <p class="app-field__error">Ingresa un precio mayor a S/ 300.</p>
-                </div>
-                <div class="app-field">
-                    <label class="app-field__label" for="ubicacion">Ubicación aproximada</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="ubicacion" name="ubicacion" type="text" value="A 3 cuadras de Av. Primavera">
-                    </div>
+                    <label class="app-field__label" for="publicacion-campus" data-i18n="publicacion.campus">Campus cercano</label>
+                    <input class="app-field__input" id="publicacion-campus" name="campus" type="text" maxlength="60" list="publicacion-campus-lista" autocomplete="off">
+                    <datalist id="publicacion-campus-lista">
+                        <option value="UPC Monterrico"></option>
+                        <option value="UPC San Isidro"></option>
+                        <option value="UPC San Miguel"></option>
+                        <option value="UPC Villa"></option>
+                    </datalist>
                 </div>
             </div>
+
             <div class="publish__column">
-                <div class="app-field">
-                    <label class="app-field__label" for="habitaciones">Habitaciones</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="habitaciones" name="habitaciones" type="text" value="2 habitaciones disponibles">
-                    </div>
-                </div>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Servicios incluidos</legend>
-                    <label class="chip" for="servicios-wifi"><input class="chip__input" id="servicios-wifi" name="servicios" type="checkbox" value="wifi" checked>Wi-Fi</label>
-                    <label class="chip" for="servicios-agua"><input class="chip__input" id="servicios-agua" name="servicios" type="checkbox" value="agua" checked>Agua</label>
-                    <label class="chip" for="servicios-limpieza"><input class="chip__input" id="servicios-limpieza" name="servicios" type="checkbox" value="limpieza" checked>Limpieza</label>
-                    <label class="chip" for="servicios-luz"><input class="chip__input" id="servicios-luz" name="servicios" type="checkbox" value="luz">Luz</label>
+                <fieldset class="chips" id="publicacion-servicios">
+                    <legend class="app-field__label" data-i18n="publicacion.servicios">Servicios incluidos</legend>
+                    <label class="chip" for="servicio-wifi"><input class="chip__input" id="servicio-wifi" name="servicios" type="checkbox" value="Wi-Fi">Wi-Fi</label>
+                    <label class="chip" for="servicio-agua"><input class="chip__input" id="servicio-agua" name="servicios" type="checkbox" value="Agua">Agua</label>
+                    <label class="chip" for="servicio-luz"><input class="chip__input" id="servicio-luz" name="servicios" type="checkbox" value="Luz incluida">Luz incluida</label>
+                    <label class="chip" for="servicio-limpieza"><input class="chip__input" id="servicio-limpieza" name="servicios" type="checkbox" value="Limpieza semanal">Limpieza semanal</label>
+                    <label class="chip" for="servicio-cocina"><input class="chip__input" id="servicio-cocina" name="servicios" type="checkbox" value="Cocina">Cocina</label>
                 </fieldset>
-                <div class="app-field">
-                    <label class="app-field__label" for="reglas">Reglas de convivencia</label>
-                    <div class="app-field__control">
-                        <input class="app-field__input" id="reglas" name="reglas" type="text" value="Ruido bajo 10 p. m.; visitas hasta 9 p. m.">
+
+                <fieldset class="publish__reglas" id="publicacion-reglas">
+                    <legend class="app-field__label" data-i18n="publicacion.reglas">Reglas de convivencia</legend>
+                    <p class="app-field__hint" data-i18n="publicacion.reglasAyuda">Con estas reglas RoomFinder calcula qué tan compatible es cada estudiante que pide visita.</p>
+                    <div class="publish__vives" role="radiogroup" aria-labelledby="publicacion-vives-titulo">
+                        <span class="publish__vives-titulo" id="publicacion-vives-titulo" data-i18n="publicacion.vives">¿Vives en la casa?</span>
+                        <label class="chip" for="vive-si"><input class="chip__input" id="vive-si" name="vive" type="radio" value="si"><span data-i18n="publicacion.viveSi">Sí, busco roomie</span></label>
+                        <label class="chip" for="vive-no"><input class="chip__input" id="vive-no" name="vive" type="radio" value="no" checked><span data-i18n="publicacion.viveNo">No, solo alquilo</span></label>
                     </div>
-                </div>
-                <fieldset class="chips">
-                    <legend class="app-field__label">Días disponibles para visitas</legend>
-                    <label class="chip chip--day" for="dias-lu"><input class="chip__input" id="dias-lu" name="dias" type="checkbox" value="lu" checked>Lu</label>
-                    <label class="chip chip--day" for="dias-ma"><input class="chip__input" id="dias-ma" name="dias" type="checkbox" value="ma">Ma</label>
-                    <label class="chip chip--day" for="dias-mi"><input class="chip__input" id="dias-mi" name="dias" type="checkbox" value="mi" checked>Mi</label>
-                    <label class="chip chip--day" for="dias-ju"><input class="chip__input" id="dias-ju" name="dias" type="checkbox" value="ju">Ju</label>
-                    <label class="chip chip--day" for="dias-vi"><input class="chip__input" id="dias-vi" name="dias" type="checkbox" value="vi">Vi</label>
-                    <label class="chip chip--day" for="dias-sa"><input class="chip__input" id="dias-sa" name="dias" type="checkbox" value="sa" checked>Sá</label>
-                    <label class="chip chip--day" for="dias-do"><input class="chip__input" id="dias-do" name="dias" type="checkbox" value="do" checked>Do</label>
-                    <p class="app-field__hint">Los estudiantes verán estos días en el calendario de visitas de las próximas 4 semanas.</p>
+                    <p class="app-field__hint" id="publicacion-reglas-roomie" aria-live="polite" data-i18n="publicacion.reglasRoomie" hidden>Como vives en la casa, estas reglas se guardan en tu perfil y valen para todas las habitaciones donde vives.</p>
+                    <div class="publish__reglas-grid">
+                        <div class="app-field">
+                            <label class="app-field__label" for="regla-descanso" data-i18n="publicacion.regla.descanso">Hora de descanso</label>
+                            <select class="app-field__input" id="regla-descanso" name="regla-descanso"><option value="antes-23" data-i18n="publicacion.regla.descanso.antes-23">Antes de las 23:00</option><option value="23-01" data-i18n="publicacion.regla.descanso.23-01">Entre 23:00 y 01:00</option><option value="despues-01" data-i18n="publicacion.regla.descanso.despues-01">Después de la 01:00</option></select>
+                        </div>
+                        <div class="app-field">
+                            <label class="app-field__label" for="regla-visitas" data-i18n="publicacion.regla.visitas">Visitas</label>
+                            <select class="app-field__input" id="regla-visitas" name="regla-visitas"><option value="nunca" data-i18n="publicacion.regla.visitas.nunca">Nunca</option><option value="ocasionales" data-i18n="publicacion.regla.visitas.ocasionales">Ocasionales</option><option value="frecuentes" data-i18n="publicacion.regla.visitas.frecuentes">Frecuentes</option></select>
+                        </div>
+                        <div class="app-field">
+                            <label class="app-field__label" for="regla-limpieza" data-i18n="publicacion.regla.limpieza">Limpieza</label>
+                            <select class="app-field__input" id="regla-limpieza" name="regla-limpieza"><option value="diaria" data-i18n="publicacion.regla.limpieza.diaria">Diaria</option><option value="2-semana" data-i18n="publicacion.regla.limpieza.2-semana">2 veces por semana</option><option value="semanal" data-i18n="publicacion.regla.limpieza.semanal">Semanal</option></select>
+                        </div>
+                        <div class="app-field">
+                            <label class="app-field__label" for="regla-ruido" data-i18n="publicacion.regla.ruido">Ruido</label>
+                            <select class="app-field__input" id="regla-ruido" name="regla-ruido"><option value="bajo" data-i18n="publicacion.regla.ruido.bajo">Bajo</option><option value="moderado" data-i18n="publicacion.regla.ruido.moderado">Moderado</option><option value="indiferente" data-i18n="publicacion.regla.ruido.indiferente">Indiferente</option></select>
+                        </div>
+                        <div class="app-field">
+                            <label class="app-field__label" for="regla-mascotas" data-i18n="publicacion.regla.mascotas">Mascotas</label>
+                            <select class="app-field__input" id="regla-mascotas" name="regla-mascotas"><option value="sin" data-i18n="publicacion.regla.mascotas.sin">Prefiere sin mascotas</option><option value="acepta" data-i18n="publicacion.regla.mascotas.acepta">Acepta mascotas</option><option value="tiene" data-i18n="publicacion.regla.mascotas.tiene">Tiene mascota</option></select>
+                        </div>
+                    </div>
+                    <div class="app-field">
+                        <label class="app-field__label" for="publicacion-otras" data-i18n="publicacion.otras">Otras reglas</label>
+                        <input class="app-field__input" id="publicacion-otras" name="otras" type="text" maxlength="200" data-i18n-placeholder="publicacion.otrasEjemplo" placeholder="Ej.: no se fuma, silencio para estudiar desde las 22:00">
+                    </div>
                 </fieldset>
-                <div class="app-note publish__ai">
-                    <img src="../../img/icon-sparkles.svg" alt="" width="18" height="18">
-                    <p>Genera una descripción clara con IA usando tus datos.</p>
-                    <a class="app-button app-button--secondary" href="#">Generar</a>
+
+                <div class="app-field">
+                    <div class="publish__etiqueta">
+                        <label class="app-field__label" for="publicacion-descripcion" data-i18n="publicacion.descripcion">Descripción</label>
+                        <button class="publish__ia" id="publicacion-ia" type="button">
+                            <img src="../../img/icon-sparkles.svg" alt="" width="16" height="16">
+                            <span data-i18n="publicacion.ia">Escribir con IA</span>
+                        </button>
+                    </div>
+                    <textarea class="app-field__input app-field__input--area" id="publicacion-descripcion" name="descripcion" rows="4" maxlength="400" aria-describedby="publicacion-descripcion-ayuda"></textarea>
+                    <p class="app-field__hint" id="publicacion-descripcion-ayuda" data-i18n="publicacion.descripcionAyuda">Hasta 400 caracteres. «Escribir con IA» la propone en el asistente con los datos que ya llenaste.</p>
                 </div>
+
+                <fieldset class="chips">
+                    <legend class="app-field__label" data-i18n="publicacion.dias">Días para recibir visitas</legend>
+                    <label class="chip chip--day" for="dia-lu"><input class="chip__input" id="dia-lu" name="dias" type="checkbox" value="lu"><span data-i18n="publicacion.dia.lu">Lu</span></label>
+                    <label class="chip chip--day" for="dia-ma"><input class="chip__input" id="dia-ma" name="dias" type="checkbox" value="ma"><span data-i18n="publicacion.dia.ma">Ma</span></label>
+                    <label class="chip chip--day" for="dia-mi"><input class="chip__input" id="dia-mi" name="dias" type="checkbox" value="mi"><span data-i18n="publicacion.dia.mi">Mi</span></label>
+                    <label class="chip chip--day" for="dia-ju"><input class="chip__input" id="dia-ju" name="dias" type="checkbox" value="ju"><span data-i18n="publicacion.dia.ju">Ju</span></label>
+                    <label class="chip chip--day" for="dia-vi"><input class="chip__input" id="dia-vi" name="dias" type="checkbox" value="vi"><span data-i18n="publicacion.dia.vi">Vi</span></label>
+                    <label class="chip chip--day" for="dia-sa"><input class="chip__input" id="dia-sa" name="dias" type="checkbox" value="sa"><span data-i18n="publicacion.dia.sa">Sá</span></label>
+                    <label class="chip chip--day" for="dia-do"><input class="chip__input" id="dia-do" name="dias" type="checkbox" value="do"><span data-i18n="publicacion.dia.do">Do</span></label>
+                </fieldset>
+
+                <label class="publish__activa" for="publicacion-disponible">
+                    <input id="publicacion-disponible" name="disponible" type="checkbox" checked>
+                    <span>
+                        <b data-i18n="publicacion.activa">Publicación activa</b>
+                        <span class="app-field__hint" data-i18n="publicacion.activaAyuda">Si la pausas, los estudiantes dejan de verla. Puedes activarla cuando quieras.</span>
+                    </span>
+                </label>
             </div>
+
             <div class="publish__footer">
-                <a class="publish__draft" href="panel.html">Guardar borrador</a>
-                <a class="app-button app-button--primary publish__submit" href="panel.html">Continuar</a>
-                <span class="app-button publish__blocked" aria-disabled="true">Corrige el precio</span>
+                <a class="publish__draft" href="publicaciones.html" data-i18n="publicacion.cancelar">Volver a mis publicaciones</a>
+                <button class="app-button app-button--primary" id="publicacion-guardar" type="submit" data-i18n="publicacion.publicar">Publicar</button>
             </div>
         </form>
     </main>
+
+    <p id="anfitrion-toast" class="toast" role="status" aria-live="polite"></p>
+    <div id="asistente"></div>
+    <script defer src="../../js/localstorage.js"></script>
+    <script defer src="../../js/datos.js"></script>
+    <script defer src="../../js/i18n.js"></script>
+    <script defer src="../../js/validacion.js"></script>
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="../../js/anfitrion.js"></script>
+    <script defer src="../../js/agent.js"></script>
 </body>
 </html>
