@@ -991,9 +991,8 @@ if (asistenteContenedor) {
     asistenteEnviarPregunta(ui, e.detail);
   });
 
-  // "Ayuda" del menú abre el asistente (antes era un enlace a "#" que no hacía nada)
-  document.querySelectorAll('a[href="#"]').forEach((enlace) => {
-    if (!/^(ayuda|help)$/i.test(enlace.textContent.trim())) return;
+  // "Ayuda" del menú abre el asistente; en las pantallas sin asistente lleva a "Cómo funciona"
+  document.querySelectorAll('a[data-i18n$="nav.ayuda"]').forEach((enlace) => {
     enlace.addEventListener("click", (e) => {
       e.preventDefault();
       asistenteAbrirOCerrar(ui, true);
