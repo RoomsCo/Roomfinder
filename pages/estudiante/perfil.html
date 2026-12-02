@@ -7,13 +7,37 @@
 <link rel="stylesheet" href="../../css/styles.css">
 </head>
 <body class="rf-profile">
-<a class="rf-skip" href="#contenido" data-i18n="acceso.skip">Ir al contenido</a><header class="rf-header"><a class="rf-brand" href="../../index.html"><span class="rf-brand-mark"><img src="../../img/auth/map-pin-house.svg" width="24" height="24" alt=""></span>RoomFinder</a><label class="rf-language"><span data-i18n="acceso.language">Idioma</span><select id="rf-language" aria-label="Idioma" data-i18n-aria="acceso.language"><option value="es_419">Español</option>
-<option value="en_US">English</option></select></label></header>
-<details class="rf-mobile-nav"><summary data-i18n="acceso.menu">Menú</summary><nav><a data-i18n="acceso.explore" class="rf-link" href="explorar.html">Explorar</a><a data-i18n="acceso.favorites" class="rf-link" href="favoritos.html">Favoritos</a><a data-i18n="acceso.requests" class="rf-link" href="mis-solicitudes.html">Mis solicitudes</a><a data-i18n="acceso.profile" href="perfil.html" aria-current="page">Perfil y preferencias</a><button data-i18n="acceso.logout" type="button" class="rf-link" data-logout>Cerrar sesión</button></nav></details><nav class="rf-desktop-nav"><a data-i18n="acceso.explore" class="rf-link" href="explorar.html">Explorar</a><a data-i18n="acceso.favorites" class="rf-link" href="favoritos.html">Favoritos</a><a data-i18n="acceso.requests" class="rf-link" href="mis-solicitudes.html">Mis solicitudes</a><a data-i18n="acceso.profile" href="perfil.html" aria-current="page">Perfil y preferencias</a><button data-i18n="acceso.logout" type="button" class="rf-link" data-logout>Cerrar sesión</button></nav>
+<a class="rf-skip" href="#contenido" data-i18n="acceso.skip">Ir al contenido</a><header class="app-header">
+    <a class="app-brand" href="explorar.html">
+        <img class="app-brand__mark" src="../../img/logo-mark.svg" alt="" width="32" height="32">
+        <span class="app-brand__name">RoomFinder</span>
+    </a>
+    <nav class="app-nav" aria-label="Navegación del estudiante">
+        <a class="app-nav__link" href="explorar.html" data-i18n="acceso.explore">Explorar</a>
+        <a class="app-nav__link" href="favoritos.html" data-i18n="acceso.favorites">Favoritos</a>
+        <a class="app-nav__link" href="mis-solicitudes.html" data-i18n="acceso.requests">Mis solicitudes</a>
+        <a class="app-nav__link" href="../../index.html#como-funciona" data-i18n="acceso.nav.ayuda">Ayuda</a>
+    </nav>
+    <a class="app-user" href="perfil.html" aria-current="page">
+        <img src="../../img/icon-circle-check.svg" alt="" width="14" height="14">
+        <span id="nombre-usuario"></span>
+    </a>
+    <details class="app-header__menu student-menu">
+        <summary class="student-menu__toggle" aria-label="Menú" data-i18n-aria="acceso.menu">
+            <img src="../../img/icon-menu.svg" alt="" width="20" height="20">
+        </summary>
+        <nav class="student-menu__nav" aria-label="Navegación móvil del estudiante">
+            <a class="student-menu__link" href="explorar.html" data-i18n="acceso.explore">Explorar</a>
+            <a class="student-menu__link" href="favoritos.html" data-i18n="acceso.favorites">Favoritos</a>
+            <a class="student-menu__link" href="mis-solicitudes.html" data-i18n="acceso.requests">Mis solicitudes</a>
+            <a class="student-menu__link" href="perfil.html" aria-current="page" data-i18n="acceso.profile">Perfil y preferencias</a>
+        </nav>
+    </details>
+</header>
 <main id="contenido" class="rf-profile-layout"><aside class="rf-profile-summary"><span class="rf-avatar" aria-hidden="true" id="profile-initials"></span><p class="rf-profile-name" data-user-name></p>
 <p id="profile-career"></p>
 <p class="rf-badge" data-i18n="acceso.verified">Estudiante verificado</p>
-<a href="#datos" data-i18n="acceso.personal">Datos personales</a><a href="#preferencias" data-i18n="acceso.preferences">Preferencias de convivencia</a><details class="rf-help"><summary data-i18n="acceso.help">Ayuda</summary><p data-i18n="acceso.profileHelp">Edita tus datos y elige una opción por preferencia. Guarda al terminar. Descartar cambios recupera la última versión guardada.</p></details></aside>
+<a href="#datos" data-i18n="acceso.personal">Datos personales</a><a href="#preferencias" data-i18n="acceso.preferences">Preferencias de convivencia</a><label class="rf-language"><span data-i18n="acceso.language">Idioma</span><select id="rf-language" aria-label="Idioma" data-i18n-aria="acceso.language"><option value="es_419">Español</option><option value="en_US">English</option></select></label><button data-i18n="acceso.logout" type="button" class="rf-link" data-logout>Cerrar sesión</button><details class="rf-help"><summary data-i18n="acceso.help">Ayuda</summary><p data-i18n="acceso.profileHelp">Edita tus datos y elige una opción por preferencia. Guarda al terminar. Descartar cambios recupera la última versión guardada.</p></details></aside>
 <section class="rf-profile-content"><h1 data-i18n="acceso.profile">Perfil y preferencias</h1>
 <p class="rf-subtitle" data-i18n="acceso.profileSub">Cuéntanos cómo te gusta vivir. Tus preferencias ayudan a comparar habitaciones.</p>
 <form id="profile-form" class="rf-form" novalidate>
@@ -84,6 +108,7 @@
 <button type="button" id="discard-profile" class="rf-secondary" data-i18n="acceso.cancel">Descartar cambios</button><button data-i18n="acceso.save" class="rf-button" type="submit">Guardar cambios</button>
 </div>
 </form></section></main><footer class="rf-footer"><a href="../../terminos.html" data-i18n="acceso.terms">Términos de servicio</a><span>RoomFinder · 2026</span></footer>
-<script defer src="../../js/localstorage.js"></script><script defer src="../../js/datos.js"></script><script defer src="../../js/i18n.js"></script><script defer src="../../js/validacion.js"></script><script defer src="../../js/auth.js"></script><script defer src="../../js/perfil.js"></script>
+<div id="asistente"></div>
+<script defer src="../../js/localstorage.js"></script><script defer src="../../js/datos.js"></script><script defer src="../../js/i18n.js"></script><script defer src="../../js/validacion.js"></script><script defer src="../../js/auth.js"></script><script defer src="../../js/perfil.js"></script><script defer src="../../js/agent.js"></script>
 </body>
 </html>

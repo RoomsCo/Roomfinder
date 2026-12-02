@@ -70,6 +70,7 @@ agregarTextos({
     "acceso.resent": "Código renovado: 123456. Válido por 10 minutos.",
     "acceso.wait": "Podrás generar otro código en {seconds} s.",
     "acceso.help": "Ayuda",
+    "acceso.nav.ayuda": "Ayuda",
     "acceso.logout": "Cerrar sesión",
     "acceso.explore": "Explorar",
     "acceso.favorites": "Favoritos",
@@ -186,6 +187,7 @@ agregarTextos({
     "acceso.resent": "Code renewed: 123456. Valid for 10 minutes.",
     "acceso.wait": "You can generate another code in {seconds} s.",
     "acceso.help": "Help",
+    "acceso.nav.ayuda": "Help",
     "acceso.logout": "Sign out",
     "acceso.explore": "Explore",
     "acceso.favorites": "Favorites",
@@ -335,7 +337,9 @@ const rfProtegerRuta = () => {
 };
 const rfPintarCabecera = () => {
   const usuario = rfUsuarioActual();
-  document.querySelectorAll('[data-user-name], .app-user__name, .app-user > span').forEach(el => { el.textContent = usuario?.nombre || ''; });
+  document.querySelectorAll('[data-user-name], .app-user__name').forEach(el => { el.textContent = usuario?.nombre || ''; });
+  // El chip de la cabecera muestra solo el primer nombre, como en el resto de la app
+  document.querySelectorAll('.app-user > span').forEach(el => { el.textContent = usuario?.nombre.split(' ')[0] || ''; });
 };
 const rfConfigurarLogin = () => {
   const form = document.getElementById('login-form');
