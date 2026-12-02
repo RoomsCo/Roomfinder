@@ -482,7 +482,7 @@ const rfTraducirVista = () => {
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   const estado = document.getElementById('form-status');
   if (estado?.dataset.statusKey) rfMostrarEstado(estado.dataset.statusKey, estado.dataset.error === 'true', JSON.parse(estado.dataset.statusValues || '{}'));
-  document.querySelectorAll('[aria-invalid="true"]').forEach(validarCampo);
+  if (typeof validarCampo === 'function') document.querySelectorAll('[aria-invalid="true"]').forEach(validarCampo);
   document.querySelectorAll('[data-toggle-password]').forEach(boton => {
     boton.textContent = t(document.getElementById(boton.dataset.togglePassword).type === 'password' ? 'acceso.show' : 'acceso.hide');
   });
