@@ -18,8 +18,8 @@ Sitio web responsivo donde estudiantes universitarios encuentran habitaciones ce
 ├── index.html                  # 01 Landing page
 ├── terminos.html               # Términos de Servicio (enlazados en el footer de la landing y de la app)
 ├── netlify.toml                # Qué publica Netlify y dónde están las funciones
-├── .env.example                # IA_API_KEY y GOOGLE_MAPS_KEY · el .env real nunca se sube
-├── netlify/functions/chat.js   # Proxy al modelo de IA (FreeRouter): agrega la clave en el servidor
+├── .env.example                # ANTHROPIC_API_KEY y GOOGLE_MAPS_KEY · el .env real nunca se sube
+├── netlify/functions/chat.js   # Proxy a la API de Claude: agrega la clave en el servidor
 ├── netlify/functions/mapa.js   # Entrega la clave de Google Maps al navegador desde las variables de Netlify
 ├── css/
 │   ├── styles.css              # El único CSS que enlaza cada página: reúne los demás con @import
@@ -42,7 +42,7 @@ Sitio web responsivo donde estudiantes universitarios encuentran habitaciones ce
 │   ├── visitas.js              # 11 a 13: solicitar, confirmar, mis solicitudes
 │   ├── perfil.js               # 14
 │   ├── anfitrion.js            # 15 a 19: panel, publicación, solicitudes, interesados, reportes
-│   └── agent.js                # Asistente: herramientas, bucle con el modelo de IA, micrófono y voz
+│   └── agent.js                # Asistente: herramientas, bucle con Claude, micrófono y voz
 ├── img/
 └── pages/
     ├── auth/                   # 02 login · 03 recuperar-contrasena · 04 crear-cuenta · 05 seleccion-rol · 06 verificar-correo
